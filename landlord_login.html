@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Komo - Login</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(7, 27, 73, .82),
+                    rgba(7, 27, 73, .88)
+                ),
+                url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            color: #172033;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 75px;
+
+            background: #071b49;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+        }
+
+
+        .logo {
+
+            font-size: 34px;
+
+            font-weight: 900;
+
+            letter-spacing: -2px;
+
+        }
+
+
+        .logo span {
+
+            color: #f4b942;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+
+            list-style: none;
+
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #f4b942;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+
+        }
+
+
+        .login-container {
+
+            width: 100%;
+
+            max-width: 470px;
+
+        }
+
+
+        .login-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.25);
+
+        }
+
+
+        .login-header {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .login-header h1 {
+
+            color: #071b49;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .login-header p {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           ACCOUNT TYPE
+        ========================= */
+
+        .account-title {
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+
+            color: #555;
+
+        }
+
+
+        .account-types {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .account-type {
+
+            border: 2px solid #e5e7eb;
+
+            background: white;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            text-align: center;
+
+            transition: .2s;
+
+        }
+
+
+        .account-type:hover {
+
+            border-color: #071b49;
+
+        }
+
+
+        .account-type.active {
+
+            border-color: #f4b942;
+
+            background: #fff8e7;
+
+        }
+
+
+        .account-type .icon {
+
+            font-size: 23px;
+
+            display: block;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .account-type strong {
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            padding: 13px 42px 13px 13px;
+
+            border: 1px solid #d9dde7;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-color: #071b49;
+
+        }
+
+
+        .toggle-password {
+
+            position: absolute;
+
+            right: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 17px;
+
+        }
+
+
+        /* =========================
+           OPTIONS
+        ========================= */
+
+        .form-options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            gap: 7px;
+
+            align-items: center;
+
+            font-size: 12px;
+
+            color: #555;
+
+        }
+
+
+        .forgot {
+
+            border: none;
+
+            background: transparent;
+
+            color: #071b49;
+
+            font-weight: bold;
+
+            font-size: 12px;
+
+            cursor: pointer;
+
+        }
+
+
+        .forgot:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: #071b49;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: .2s;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #102d69;
+
+        }
+
+
+        /* =========================
+           DIVIDER
+        ========================= */
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 22px 0;
+
+            color: #999;
+
+            font-size: 12px;
+
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            height: 1px;
+
+            background: #e5e7eb;
+
+            flex: 1;
+
+        }
+
+
+        /* =========================
+           GUEST
+        ========================= */
+
+        .guest-button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 2px solid #071b49;
+
+            background: white;
+
+            color: #071b49;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .guest-button:hover {
+
+            background: #f5f7fb;
+
+        }
+
+
+        /* =========================
+           SIGN UP
+        ========================= */
+
+        .signup {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            font-size: 13px;
+
+            color: #666;
+
+        }
+
+
+        .signup a {
+
+            color: #071b49;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+        }
+
+
+        .signup a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================
+           LEARN MORE
+        ========================= */
+
+        .learn-more {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+        }
+
+
+        .learn-more button {
+
+            border: none;
+
+            background: transparent;
+
+            color: #071b49;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #e2e7f0;
+
+            font-size: 12px;
+
+        }
+
+
+        .footer a {
+
+            color: #f4b942;
+
+            text-decoration: none;
+
+            margin: 0 5px;
+
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,.65);
+
+            z-index: 2000;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+
+        .modal.show {
+
+            display: flex;
+
+        }
+
+
+        .modal-content {
+
+            background: white;
+
+            width: 100%;
+
+            max-width: 550px;
+
+            max-height: 85vh;
+
+            overflow-y: auto;
+
+            padding: 30px;
+
+            border-radius: 17px;
+
+            position: relative;
+
+        }
+
+
+        .modal-content h2 {
+
+            color: #071b49;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .modal-content h3 {
+
+            margin-top: 20px;
+
+            margin-bottom: 7px;
+
+            color: #071b49;
+
+        }
+
+
+        .modal-content p {
+
+            color: #555;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .close {
+
+            position: absolute;
+
+            top: 15px;
+
+            right: 15px;
+
+            width: 32px;
+
+            height: 32px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #eee;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+        }
+
+
+        /* =========================
+           FORGOT PASSWORD
+        ========================= */
+
+        .reset-form {
+
+            margin-top: 20px;
+
+        }
+
+
+        .reset-form input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .reset-btn {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #071b49;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 650px) {
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+            .navbar {
+
+                padding: 0 20px;
+
+            }
+
+            .login-card {
+
+                padding: 25px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        komo<span>●</span>
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="homepage.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="properties.html">
+                Properties
+            </a>
+        </li>
+
+        <li>
+            <a href="about.html">
+                About Us
+            </a>
+        </li>
+
+        <li>
+            <a href="contact us.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<main class="main">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+
+            <div class="login-header">
+
+                <h1>
+                    Welcome to Komo
+                </h1>
+
+                <p>
+                    Login to find your next home
+                    or manage your properties.
+                </p>
+
+            </div>
+
+
+            <!-- ACCOUNT TYPE -->
+
+            <div class="account-title">
+
+                I am logging in as:
+
+            </div>
+
+
+            <div class="account-types">
+
+
+                <a href="landlord_login.html"
+                    class="account-type active"
+                    id="tenantType"
+                    onclick="selectAccount('tenant')"
+                >
+
+                    <span class="icon">
+                        👤
+                    </span>
+
+                    <strong>
+                        Tenant
+                    </strong>
+
+                </button></a>
+
+
+                <button
+                    class="account-type"
+                    id="landlordType"
+                    onclick="selectAccount('landlord')"
+                >
+
+                    <span class="icon">
+                        🏠
+                    </span>
+
+                    <strong>
+                        Landlord
+                    </strong>
+
+                </button></a>
+
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                id="loginForm"
+                onsubmit="login(event)"
+            >
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email or Phone Number
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="email"
+                            placeholder="Enter email or phone"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="forgot"
+                        onclick="openForgotPassword()"
+                    >
+
+                        Forgot password?
+
+                    </button>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+
+                    Login
+
+                </button>
+
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                OR
+            </div>
+
+
+            <!-- GUEST -->
+
+            <a href="homepage.html"
+                class="guest-button"
+                onclick="continueAsGuest()"
+            >
+
+                👤 Continue as Guest
+
+            </button></a>
+
+
+            <!-- SIGN UP -->
+
+            <div class="signup">
+
+                Don't have an account?
+
+                <a href="sign up page.html">
+                    Create an account
+                </a>
+
+            </div>
+
+
+            <!-- LEARN MORE -->
+
+            <div class="learn-more">
+
+                <button
+                    onclick="openLearnMore()"
+                >
+
+                    📖 Learn more about Komo
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    © 2026 Komo. All rights reserved.
+
+    <br><br>
+
+    <a
+        href="#"
+        onclick="openTerms()"
+    >
+        Terms & Conditions
+    </a>
+
+
+    |
+
+
+    <a
+        href="#"
+        onclick="openPrivacy()"
+    >
+        Privacy Policy
+    </a>
+
+
+    |
+
+
+    <a href="contact us.html">
+        Contact Us
+    </a>
+
+</footer>
+
+
+<!-- ==================================================
+     FORGOT PASSWORD MODAL
+================================================== -->
+
+<div
+    class="modal"
+    id="forgotModal"
+>
+
+    <div class="modal-content">
+
+
+        <button
+            class="close"
+            onclick="closeModal('forgotModal')"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Forgot Password?
+        </h2>
+
+
+        <p>
+
+            Enter the email address or phone number
+            associated with your Komo account and
+            we will help you reset your password.
+
+        </p>
+
+
+        <div class="reset-form">
+
+
+            <input
+                type="text"
+                id="resetContact"
+                placeholder="Email or phone number"
+            >
+
+
+            <button
+                class="reset-btn"
+                onclick="resetPassword()"
+            >
+
+                Send Reset Instructions
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     LEARN MORE MODAL
+================================================== -->
+
+<div
+    class="modal"
+    id="learnModal"
+>
+
+    <div class="modal-content">
+
+
+        <button
+            class="close"
+            onclick="closeModal('learnModal')"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            About Komo
+        </h2>
+
+
+        <p>
+
+            Komo is a property platform designed
+            to make it easier for people to find
+            houses, apartments and plots for rent
+            or sale.
+
+        </p>
+
+
+        <h3>
+            For Tenants
+        </h3>
+
+
+        <p>
+
+            Tenants can browse properties, view
+            photos and property videos, check
+            property information and communicate
+            with the Komo team.
+
+        </p>
+
+
+        <h3>
+            For Landlords
+        </h3>
+
+
+        <p>
+
+            Landlords can submit their properties,
+            upload photographs and property-tour
+            videos and provide information about
+            their houses or plots.
+
+        </p>
+
+
+        <h3>
+            Property Verification
+        </h3>
+
+
+        <p>
+
+            Properties submitted by landlords can
+            be reviewed by the Komo administration
+            team before being displayed publicly.
+
+        </p>
+
+
+        <h3>
+            Need Help?
+        </h3>
+
+
+        <p>
+
+            Contact the Komo administration team
+            if you have questions about a property,
+            account or viewing.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     TERMS & CONDITIONS MODAL
+================================================== -->
+
+<div
+    class="modal"
+    id="termsModal"
+>
+
+    <div class="modal-content">
+
+
+        <button
+            class="close"
+            onclick="closeModal('termsModal')"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Komo Terms & Conditions
+        </h2>
+
+
+        <p>
+
+            These Terms & Conditions govern the use
+            of the Komo website and services.
+
+        </p>
+
+
+        <h3>
+            1. Account Information
+        </h3>
+
+
+        <p>
+
+            Users are responsible for providing
+            accurate information when creating
+            an account.
+
+        </p>
+
+
+        <h3>
+            2. Property Information
+        </h3>
+
+
+        <p>
+
+            Landlords must provide accurate property
+            information, photographs, prices and
+            availability when submitting listings.
+
+        </p>
+
+
+        <h3>
+            3. Property Listings
+        </h3>
+
+
+        <p>
+
+            Komo may review property submissions
+            before publishing them. Komo may
+            remove listings that violate the
+            platform rules or contain misleading
+            information.
+
+        </p>
+
+
+        <h3>
+            4. Users
+        </h3>
+
+
+        <p>
+
+            Users must not use the platform for
+            fraudulent, misleading or unlawful
+            activities.
+
+        </p>
+
+
+        <h3>
+            5. Property Viewings
+        </h3>
+
+
+        <p>
+
+            A property displayed on Komo should
+            not be considered confirmed or reserved
+            until the relevant process has been
+            completed with the Komo team.
+
+        </p>
+
+
+        <h3>
+            6. Changes
+        </h3>
+
+
+        <p>
+
+            Komo may update these Terms & Conditions
+            when necessary. Users should review
+            this page for updates.
+
+        </p>
+
+
+        <h3>
+            7. Contact
+        </h3>
+
+
+        <p>
+
+            If you have questions about these
+            terms, contact the Komo administration
+            team.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     PRIVACY POLICY MODAL
+================================================== -->
+
+<div
+    class="modal"
+    id="privacyModal"
+>
+
+    <div class="modal-content">
+
+
+        <button
+            class="close"
+            onclick="closeModal('privacyModal')"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Komo Privacy Policy
+        </h2>
+
+
+        <p>
+
+            Komo respects your privacy and aims to
+            protect information provided through
+            the platform.
+
+        </p>
+
+
+        <h3>
+            Information We Collect
+        </h3>
+
+
+        <p>
+
+            Depending on how you use Komo, we may
+            collect information such as your name,
+            contact information and account details.
+
+        </p>
+
+
+        <h3>
+            How Information Is Used
+        </h3>
+
+
+        <p>
+
+            Information may be used to manage
+            accounts, communicate with users,
+            process property enquiries and
+            improve the Komo service.
+
+        </p>
+
+
+        <h3>
+            Property Information
+        </h3>
+
+
+        <p>
+
+            Landlords understand that information
+            and photographs submitted for advertising
+            may be displayed to users after approval.
+
+        </p>
+
+
+        <h3>
+            Account Security
+        </h3>
+
+
+        <p>
+
+            Users should keep their passwords
+            confidential and contact Komo if they
+            believe their account has been
+            compromised.
+
+        </p>
+
+
+        <h3>
+            Questions
+        </h3>
+
+
+        <p>
+
+            Contact the Komo team if you have
+            questions about privacy or your
+            information.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =========================================
+   ACCOUNT TYPE
+========================================= */
+
+let accountType = "tenant";
+
+
+function selectAccount(type) {
+
+    accountType = type;
+
+
+    document
+        .getElementById("tenantType")
+        .classList.remove("active");
+
+
+    document
+        .getElementById("landlordType")
+        .classList.remove("active");
+
+
+    if (type === "tenant") {
+
+        document
+            .getElementById("tenantType")
+            .classList.add("active");
+
+    } else {
+
+        document
+            .getElementById("landlordType")
+            .classList.add("active");
+
+    }
+
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+function togglePassword() {
+
+    const password =
+        document.getElementById(
+            "password"
+        );
+
+
+    if (
+        password.type === "password"
+    ) {
+
+        password.type = "text";
+
+    } else {
+
+        password.type = "password";
+
+    }
+
+}
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+function login(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document.getElementById(
+            "email"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "password"
+        ).value;
+
+
+    if (!email || !password) {
+
+        alert(
+            "Please enter your login details."
+        );
+
+        return;
+
+    }
+
+
+    /*
+        Save the selected role.
+
+        In the real application this
+        should be verified by the backend.
+    */
+
+    localStorage.setItem(
+        "komoUserType",
+        accountType
+    );
+
+
+    localStorage.setItem(
+        "komoLoggedIn",
+        "true"
+    );
+
+
+    if (accountType === "tenant") {
+
+        window.location.href =
+            "tenant-dashboard.html";
+
+    } else {
+
+        window.location.href =
+            "landlord-dashboard.html";
+
+    }
+
+}
+
+
+/* =========================================
+   CONTINUE AS GUEST
+========================================= */
+
+function continueAsGuest() {
+
+    localStorage.setItem(
+        "komoGuest",
+        "true"
+    );
+
+
+    /*
+        Guest users can browse properties
+        without creating an account.
+    */
+
+    window.location.href =
+        "properties.html";
+
+}
+
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+function openForgotPassword() {
+
+    document
+        .getElementById("forgotModal")
+        .classList.add("show");
+
+}
+
+
+function resetPassword() {
+
+    const contact =
+        document
+        .getElementById("resetContact")
+        .value.trim();
+
+
+    if (!contact) {
+
+        alert(
+            "Please enter your email or phone number."
+        );
+
+        return;
+
+    }
+
+
+    /*
+        Prototype only.
+
+        A real system should send a secure
+        password-reset link or OTP from
+        the backend.
+    */
+
+    alert(
+        "If an account exists for " +
+        contact +
+        ", password reset instructions will be sent."
+    );
+
+
+    closeModal(
+        "forgotModal"
+    );
+
+}
+
+
+/* =========================================
+   LEARN MORE
+========================================= */
+
+function openLearnMore() {
+
+    document
+        .getElementById("learnModal")
+        .classList.add("show");
+
+}
+
+
+/* =========================================
+   TERMS
+========================================= */
+
+function openTerms() {
+
+    event.preventDefault();
+
+
+    document
+        .getElementById("termsModal")
+        .classList.add("show");
+
+}
+
+
+/* =========================================
+   PRIVACY
+========================================= */
+
+function openPrivacy() {
+
+    event.preventDefault();
+
+
+    document
+        .getElementById("privacyModal")
+        .classList.add("show");
+
+}
+
+
+/* =========================================
+   CLOSE MODALS
+========================================= */
+
+function closeModal(id) {
+
+    document
+        .getElementById(id)
+        .classList.remove("show");
+
+}
+
+
+/* =========================================
+   CLOSE WHEN CLICKING OUTSIDE
+========================================= */
+
+window.onclick = function(event) {
+
+    if (
+        event.target.classList.contains(
+            "modal"
+        )
+    ) {
+
+        event.target.classList.remove(
+            "show"
+        );
+
+    }
+
+};
+
+</script>
+
+
+</body>
+</html>

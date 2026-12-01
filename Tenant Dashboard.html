@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Komo | Tenant Dashboard</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    height: 72px;
+    background: #071b49;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #f5b335;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification {
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #f5b335;
+    color: #071b49;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+/* ================= LAYOUT ================= */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 240px;
+    background: white;
+
+    border-right: 1px solid #e6e9ef;
+
+    padding: 25px 15px;
+
+    flex-shrink: 0;
+}
+
+.sidebar a {
+    display: block;
+
+    padding: 13px 15px;
+
+    margin-bottom: 6px;
+
+    border-radius: 9px;
+
+    color: #566078;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #071b49;
+    color: white;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    color: #9aa2b1;
+
+    text-transform: uppercase;
+
+    margin: 20px 15px 8px;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    flex: 1;
+    padding: 35px 4%;
+
+    overflow: hidden;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    color: #071b49;
+    margin-bottom: 5px;
+}
+
+.welcome p {
+    color: #727b8e;
+}
+
+/* ================= SEARCH ================= */
+
+.search-row {
+    display: flex;
+    gap: 12px;
+
+    margin: 25px 0;
+}
+
+.search {
+    flex: 1;
+
+    padding: 14px 16px;
+
+    border: 1px solid #dce1e9;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: white;
+}
+
+.filter {
+    padding: 14px;
+
+    border: 1px solid #dce1e9;
+
+    border-radius: 10px;
+
+    background: white;
+
+    cursor: pointer;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories {
+    display: flex;
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    overflow-x: auto;
+}
+
+.category {
+    white-space: nowrap;
+
+    border: 1px solid #dce1e9;
+
+    background: white;
+
+    padding: 9px 15px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+.category.active {
+    background: #071b49;
+    color: white;
+
+    border-color: #071b49;
+}
+
+/* ================= PROPERTY GRID ================= */
+
+.section-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: #071b49;
+}
+
+.section-heading span {
+    color: #777;
+    font-size: 13px;
+}
+
+.properties {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+/* ================= PROPERTY CARD ================= */
+
+.property-card {
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.06);
+
+    transition: .25s;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 13px 35px rgba(0,0,0,.1);
+}
+
+.image-wrapper {
+    position: relative;
+}
+
+.property-image {
+    width: 100%;
+    height: 205px;
+
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 9px;
+
+    background: #071b49;
+    color: white;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+.favorite {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.property-content {
+    padding: 18px;
+}
+
+.property-content h3 {
+    color: #071b49;
+
+    font-size: 17px;
+
+    margin-bottom: 7px;
+}
+
+.location {
+    color: #81899a;
+
+    font-size: 12px;
+
+    margin-bottom: 14px;
+}
+
+.details {
+    display: flex;
+
+    gap: 12px;
+
+    color: #6b7382;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top: 1px solid #edf0f4;
+
+    padding-top: 14px;
+}
+
+.price {
+    color: #079455;
+
+    font-weight: bold;
+
+    font-size: 17px;
+}
+
+.view-button {
+    border: none;
+
+    background: #071b49;
+
+    color: white;
+
+    padding: 8px 12px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.65);
+
+    z-index: 2000;
+
+    overflow-y: auto;
+
+    padding: 25px;
+}
+
+.modal-box {
+    width: min(1050px, 100%);
+
+    margin: auto;
+
+    background: white;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.close {
+    position: absolute;
+
+    right: 25px;
+    top: 20px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+/* ================= PROPERTY DETAIL ================= */
+
+.detail {
+    padding: 25px;
+}
+
+.detail-title {
+    color: #071b49;
+
+    font-size: 29px;
+
+    margin-bottom: 5px;
+}
+
+.detail-location {
+    color: #777;
+
+    margin-bottom: 20px;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 8px;
+
+    height: 450px;
+
+    margin-bottom: 25px;
+}
+
+.gallery-main {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+}
+
+.gallery-side {
+    display: grid;
+
+    grid-template-rows:
+        1fr 1fr;
+
+    gap: 8px;
+}
+
+.gallery-side img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+/* ================= DETAIL GRID ================= */
+
+.detail-grid {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 30px;
+}
+
+.detail-description {
+    color: #687183;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+.features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.feature {
+    background: #f5f7fb;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+/* ================= VIDEO ================= */
+
+.video-title {
+    color: #071b49;
+
+    margin: 25px 0 12px;
+}
+
+.house-video {
+    width: 100%;
+
+    height: 350px;
+
+    border-radius: 12px;
+
+    background: #111;
+}
+
+/* ================= REQUEST CARD ================= */
+
+.request-card {
+    background: #f7f8fb;
+
+    border: 1px solid #e1e5ec;
+
+    border-radius: 14px;
+
+    padding: 22px;
+}
+
+.request-card h3 {
+    color: #071b49;
+
+    margin-bottom: 12px;
+}
+
+.fee-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e2e5eb;
+
+    font-size: 13px;
+}
+
+.fee-row:last-child {
+    border-bottom: none;
+}
+
+.fee-total {
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #079455;
+}
+
+.policy {
+    background: #fff7e6;
+
+    color: #805800;
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin: 15px 0;
+}
+
+.like-button {
+    width: 100%;
+
+    padding: 14px;
+
+    background: #071b49;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* ================= COMMUNICATION ================= */
+
+.communication {
+    display: none;
+
+    margin-top: 25px;
+
+    border-top: 1px solid #e5e7eb;
+
+    padding-top: 25px;
+}
+
+.chat {
+    height: 280px;
+
+    background: #f5f7fb;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 80%;
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.como-message {
+    background: white;
+
+    border: 1px solid #e2e6ed;
+}
+
+.tenant-message {
+    background: #071b49;
+
+    color: white;
+
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+}
+
+.chat-input button {
+    background: #f5b335;
+
+    border: none;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+/* ================= REQUEST SUCCESS ================= */
+
+.success {
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    background: #e8f8ef;
+
+    color: #087443;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+.reference {
+    font-weight: bold;
+
+    margin-top: 6px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 1000px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .properties {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 25px 15px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+
+        height: auto;
+    }
+
+    .gallery-main {
+        height: 280px;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 150px;
+    }
+
+    .features {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .user span {
+        display: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Komo<span>●</span>
+    </div>
+
+    <div class="nav-right">
+
+        <div class="notification">
+            🔔
+        </div>
+
+        <div class="user">
+
+            <div>
+
+                <span id="tenantName">
+                    Tenant
+                </span>
+
+            </div>
+
+            <div
+                class="avatar"
+                id="tenantAvatar"
+            >
+                T
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="layout">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <a
+        href="#"
+        class="active"
+    >
+        🏠 Properties
+    </a>
+
+    <a href="#">
+        ❤️ My Favorites
+    </a>
+
+    <a href="#">
+        📋 Viewing Requests
+    </a>
+
+    <a href="#">
+        💬 Messages
+    </a>
+
+    <a href="#">
+        🔔 Notifications
+    </a>
+
+    <div class="sidebar-title">
+        Account
+    </div>
+
+    <a href="#">
+        👤 My Profile
+    </a>
+
+    <a href="#">
+        ⚙️ Settings
+    </a>
+
+    <a href="homepage.html">
+        🚪 Logout
+    </a>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <div class="welcome">
+
+        <h1>
+            Find Your Next Home
+        </h1>
+
+        <p>
+            Browse houses, apartments and plots
+            available on komo.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-row">
+
+        <input
+            type="text"
+            class="search"
+            id="searchInput"
+            placeholder="Search by location or property..."
+            onkeyup="searchProperties()"
+        >
+
+        <select
+            class="filter"
+            id="priceFilter"
+            onchange="filterProperties()"
+        >
+
+            <option value="all">
+                Any Price
+            </option>
+
+            <option value="10000">
+                Under K10,000
+            </option>
+
+            <option value="20000">
+                Under K20,000
+            </option>
+
+            <option value="50000">
+                Under K50,000
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- CATEGORIES -->
+
+    <div class="categories">
+
+        <button
+            class="category active"
+            onclick="selectCategory('all', this)"
+        >
+            All
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('rent', this)"
+        >
+            Houses for Rent
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('sale', this)"
+        >
+            Houses for Sale
+        </button>
+
+        <button
+            class="category"
+            onclick="selectCategory('plot', this)"
+        >
+            Plots
+        </button>
+
+    </div>
+
+
+    <!-- PROPERTY COUNT -->
+
+    <div class="section-heading">
+
+        <h2>
+            Available Properties
+        </h2>
+
+        <span id="propertyCount">
+            6 properties
+        </span>
+
+    </div>
+
+
+    <!-- PROPERTY CARDS -->
+
+    <div
+        class="properties"
+        id="propertiesContainer"
+    ></div>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     PROPERTY DETAIL MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="propertyModal"
+>
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeProperty()"
+        >
+            ×
+        </button>
+
+
+        <div class="detail">
+
+
+            <h1
+                class="detail-title"
+                id="detailTitle"
+            ></h1>
+
+
+            <div
+                class="detail-location"
+                id="detailLocation"
+            ></div>
+
+
+            <!-- GALLERY -->
+
+            <div class="gallery">
+
+                <img
+                    class="gallery-main"
+                    id="mainImage"
+                    src=""
+                    alt="Property exterior"
+                >
+
+                <div class="gallery-side">
+
+                    <img
+                        id="interiorImage1"
+                        src=""
+                        alt="Property interior"
+                    >
+
+                    <img
+                        id="interiorImage2"
+                        src=""
+                        alt="Property interior"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+
+                <!-- LEFT -->
+
+                <div>
+
+
+                    <p
+                        class="detail-description"
+                        id="detailDescription"
+                    ></p>
+
+
+                    <div
+                        class="features"
+                        id="features"
+                    ></div>
+
+
+                    <h3 class="video-title">
+                        🎥 Inside the House
+                    </h3>
+
+
+                    <!--
+                        Sample video.
+
+                        Replace the video URL with the
+                        actual video uploaded by the landlord.
+                    -->
+
+                    <video
+                        class="house-video"
+                        id="houseVideo"
+                        controls
+                        poster=""
+                    >
+
+                        <source
+                            id="videoSource"
+                            src="#"
+                            type="video/mp4"
+                        >
+
+                        Your browser does not
+                        support video playback.
+
+                    </video>
+
+
+                </div>
+
+
+                <!-- RIGHT -->
+
+                <div>
+
+
+                    <div class="request-card">
+
+
+                        <h3>
+                            ❤️ Interested in This Property?
+                        </h3>
+
+
+                        <p
+                            id="requestPropertyName"
+                            style="
+                            color:#777;
+                            font-size:13px;
+                            margin-bottom:15px;
+                            "
+                        ></p>
+
+
+                        <div class="fee-row">
+
+                            <span>
+                                Property Price
+                            </span>
+
+                            <strong id="propertyPrice">
+                            </strong>
+
+                        </div>
+
+
+                        <div class="fee-row">
+
+                            <span>
+                                komo consultation Fee
+                            </span>
+
+                            <strong>
+                                10%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="fee-row">
+
+                            <span>
+                                Amount to Pay
+                            </span>
+
+                            <strong
+                                id="consultation"
+                            >
+                            </strong>
+
+                        </div>
+
+
+                        <div class="policy">
+
+                            <strong>
+                                Komo Refund Policy
+                            </strong>
+
+                            <br><br>
+
+                            If you visit the property
+                            and decide that it is not
+                            suitable, the deduction is
+                            calculated as <strong>5% of
+                            the 10% Komo viewing fee</strong>,
+                            according to the stated
+                            refund policy.
+
+                            <br><br>
+
+                            Example: if the consultation fee
+                            is K1,500, the deduction is
+                            K75 and the remaining K1,425
+                            is eligible for refund,
+                            subject to the applicable
+                            terms.
+
+                        </div>
+
+
+                        <button
+                            class="like-button"
+                            onclick="likeProperty()"
+                        >
+
+                            ❤️ I Like This House
+
+                        </button>
+
+
+                        <!-- COMMUNICATION -->
+
+                        <div
+                            class="communication"
+                            id="communication"
+                        >
+
+                            <h3>
+                                💬 Communication With Komo
+                            </h3>
+
+
+                            <div
+                                class="chat"
+                                id="chat"
+                            >
+
+                                <div
+                                    class="message komo-message"
+                                >
+
+                                    <strong>
+                                        Komo
+                                    </strong>
+
+                                    <br>
+
+                                    Hello! 👋
+
+                                    You have selected
+                                    this property.
+
+                                    Our team can help
+                                    arrange a viewing
+                                    with the landlord.
+
+                                </div>
+
+
+                                <div
+                                    class="message komo-message"
+                                >
+
+                                    <strong>
+                                        komo
+                                    </strong>
+
+                                    <br>
+
+                                    The komo consultation fee
+                                    for this property is
+                                    <strong id="chatFee">
+                                    </strong>.
+
+                                    Please review the
+                                    refund conditions
+                                    before proceeding.
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chat-input">
+
+                                <input
+                                    id="chatInput"
+                                    placeholder="Message Komo..."
+                                >
+
+                                <button
+                                    onclick="sendMessage()"
+                                >
+                                    Send
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                class="like-button"
+                                style="margin-top:12px;"
+                                onclick="createViewingRequest()"
+                            >
+
+                                Continue With Viewing Request
+
+                            </button>
+
+
+                            <div
+                                class="success"
+                                id="requestSuccess"
+                            >
+
+                                ✓ Viewing request sent
+                                successfully.
+
+                                <div
+                                    class="reference"
+                                    id="requestReference"
+                                >
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   TENANT INFORMATION
+===================================================== */
+
+const demoTenant = {
+
+    name: "John Banda",
+
+    phone: "0971234567",
+
+    email: "john@example.com",
+
+    accountType: "tenant"
+
+};
+
+
+function loadTenant() {
+
+    const savedTenant =
+        localStorage.getItem(
+            "komoTenant"
+        );
+
+    const tenant =
+        savedTenant
+            ? JSON.parse(savedTenant)
+            : demoTenant;
+
+
+    document.getElementById(
+        "tenantName"
+    ).textContent =
+        tenant.name;
+
+
+    document.getElementById(
+        "tenantAvatar"
+    ).textContent =
+        tenant.name
+            .charAt(0)
+            .toUpperCase();
+
+}
+
+
+/* =====================================================
+   PROPERTY DATABASE
+===================================================== */
+
+const properties = [
+
+    {
+
+        id: "KOMO-1001",
+
+        title:
+            "Modern 3 Bedroom House",
+
+        location:
+            "Ibex Hill, Lusaka",
+
+        type:
+            "rent",
+
+        price:
+            15000,
+
+        priceText:
+            "K15,000 / month",
+
+        bedrooms:
+            3,
+
+        bathrooms:
+            2,
+
+        parking:
+            2,
+
+        description:
+            "A beautiful modern family house in a secure area of Ibex Hill. The property has spacious bedrooms, modern bathrooms, a fitted kitchen, parking and a secure yard.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+
+    },
+
+
+    {
+
+        id: "KOMO-1002",
+
+        title:
+            "Executive 4 Bedroom Home",
+
+        location:
+            "Roma, Lusaka",
+
+        type:
+            "rent",
+
+        price:
+            25000,
+
+        priceText:
+            "K25,000 / month", 
+
+        bedrooms:
+            4,
+
+        bathrooms:
+            3,
+
+        parking:
+            2,
+
+        description:
+            "An executive home with spacious living areas, modern finishes and a secure compound.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "c:\Users\Amin\Desktop\komo website\vid\istockphoto-1567241819-640_adpp_is.mp4"
+
+    },
+
+
+    {
+
+        id: "KOMO-1003",
+
+        title:
+            "Modern Family House",
+
+        location:
+            "Chalala, Lusaka",
+
+        type:
+            "rent",
+
+        price:
+            12000,
+
+        priceText:
+            "K12,000 / month",
+
+        bedrooms:
+            3,
+
+        bathrooms:
+            2,
+
+        parking:
+            2,
+
+        description:
+            "Comfortable family home in Chalala with spacious rooms and a secure environment.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+
+    },
+
+
+    {
+
+        id: "KOMO-1004",
+
+        title:
+            "Luxury Home",
+
+        location:
+            "Meanwood, Lusaka",
+
+        type:
+            "sale",
+
+        price:
+            2500000,
+
+        priceText:
+            "K2,500,000",
+
+        bedrooms:
+            4,
+
+        bathrooms:
+            3,
+
+        parking:
+            2,
+
+        description:
+            "A spacious modern home suitable for a family looking for a premium residential property.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+
+    },
+
+
+    {
+
+        id: "COMO-1005",
+
+        title:
+            "Residential Plot",
+
+        location:
+            "Lusaka West",
+
+        type:
+            "plot",
+
+        price:
+            350000,
+
+        priceText:
+            "K350,000",
+
+        bedrooms:
+            0,
+
+        bathrooms:
+            0,
+
+        parking:
+            0,
+
+        description:
+            "Residential plot suitable for someone planning to build a home in Lusaka West.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            ""
+
+    },
+
+
+    {
+
+        id: "KOMO-1006",
+
+        title:
+            "Modern 2 Bedroom Apartment",
+
+        location:
+            "Woodlands, Lusaka",
+
+        type:
+            "rent",
+
+        price:
+            9000,
+
+        priceText:
+            "K9,000 / month",
+
+        bedrooms:
+            2,
+
+        bathrooms:
+            2,
+
+        parking:
+            1,
+
+        description:
+            "Modern apartment suitable for a small family or professionals looking for a convenient location.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+
+    }
+
+];
+
+
+/* =====================================================
+   CURRENT FILTER
+===================================================== */
+
+let selectedCategory = "all";
+
+let currentProperty = null;
+
+
+/* =====================================================
+   DISPLAY PROPERTIES
+===================================================== */
+
+function displayProperties(list = properties) {
+
+    const container =
+        document.getElementById(
+            "propertiesContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    document.getElementById(
+        "propertyCount"
+    ).textContent =
+        `${list.length} properties`;
+
+
+    if (list.length === 0) {
+
+        container.innerHTML = `
+            <div style="
+                grid-column:1/-1;
+                text-align:center;
+                padding:60px;
+                color:#777;
+            ">
+                No properties found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    list.forEach(property => {
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+        card.className =
+            "property-card";
+
+
+        let badge =
+            property.type === "rent"
+                ? "FOR RENT"
+                : property.type === "sale"
+                    ? "FOR SALE"
+                    : "PLOT";
+
+
+        card.innerHTML = `
+
+            <div class="image-wrapper">
+
+                <img
+                    class="property-image"
+                    src="${property.exterior}"
+                    alt="${property.title}"
+                >
+
+                <div class="badge">
+                    ${badge}
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="
+                        event.stopPropagation();
+                        favoriteProperty('${property.id}')
+                    "
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-content">
+
+                <h3>
+                    ${property.title}
+                </h3>
+
+                <div class="location">
+                    📍 ${property.location}
+                </div>
+
+                <div class="details">
+
+                    ${
+                        property.bedrooms
+                        ? `🛏 ${property.bedrooms} Beds`
+                        : "🌳 Land"
+                    }
+
+                    ${
+                        property.bathrooms
+                        ? `🚿 ${property.bathrooms} Baths`
+                        : ""
+                    }
+
+                    ${
+                        property.parking
+                        ? `🚗 ${property.parking} Parking`
+                        : ""
+                    }
+
+                </div>
+
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ${property.priceText}
+                    </span>
+
+                    <button
+                        class="view-button"
+                        onclick="
+                            openProperty('${property.id}')
+                        "
+                    >
+                        View Property
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   OPEN PROPERTY
+===================================================== */
+
+function openProperty(id) {
+
+    const property =
+        properties.find(
+            p => p.id === id
+        );
+
+
+    if (!property) return;
+
+
+    currentProperty = property;
+
+
+    document.getElementById(
+        "detailTitle"
+    ).textContent =
+        property.title;
+
+
+    document.getElementById(
+        "detailLocation"
+    ).textContent =
+        "📍 " + property.location;
+
+
+    document.getElementById(
+        "mainImage"
+    ).src =
+        property.exterior;
+
+
+    document.getElementById(
+        "interiorImage1"
+    ).src =
+        property.interior1;
+
+
+    document.getElementById(
+        "interiorImage2"
+    ).src =
+        property.interior2;
+
+
+    document.getElementById(
+        "detailDescription"
+    ).textContent =
+        property.description;
+
+
+    document.getElementById(
+        "requestPropertyName"
+    ).textContent =
+        property.title;
+
+
+    document.getElementById(
+        "propertyPrice"
+    ).textContent =
+        property.priceText;
+
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    const features =
+        document.getElementById(
+            "features"
+        );
+
+
+    features.innerHTML = "";
+
+
+    if (property.type === "plot") {
+
+        features.innerHTML = `
+
+            <div class="feature">
+                🌳 Residential Plot
+            </div>
+
+            <div class="feature">
+                📍 ${property.location}
+            </div>
+
+            <div class="feature">
+                📋 Property Listing
+            </div>
+
+            <div class="feature">
+                🤝 Komo Support
+            </div>
+
+        `;
+
+    } else {
+
+        features.innerHTML = `
+
+            <div class="feature">
+                🛏 ${property.bedrooms}
+                Bedrooms
+            </div>
+
+            <div class="feature">
+                🚿 ${property.bathrooms}
+                Bathrooms
+            </div>
+
+            <div class="feature">
+                🚗 ${property.parking}
+                Parking
+            </div>
+
+            <div class="feature">
+                🔐 Secure
+            </div>
+
+        `;
+
+    }
+
+
+    /* =========================
+       VIEWING FEE
+    ========================= */
+
+    const fee =
+        property.price * 0.10;
+
+
+    document.getElementById(
+        "viewingFee"
+    ).textContent =
+        formatCurrency(fee);
+
+
+    document.getElementById(
+        "chatFee"
+    ).textContent =
+        formatCurrency(fee);
+
+
+    /* =========================
+       VIDEO
+    ========================= */
+
+    const video =
+        document.getElementById(
+            "houseVideo"
+        );
+
+    const source =
+        document.getElementById(
+            "videoSource"
+        );
+
+
+    if (property.video) {
+
+        source.src =
+            property.video;
+
+        video.poster =
+            property.interior1;
+
+        video.load();
+
+        video.style.display =
+            "block";
+
+    } else {
+
+        video.style.display =
+            "none";
+
+    }
+
+
+    /* Reset communication */
+
+    document.getElementById(
+        "communication"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "requestSuccess"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "propertyModal"
+    ).style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   CLOSE PROPERTY
+===================================================== */
+
+function closeProperty() {
+
+    document.getElementById(
+        "propertyModal"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   LIKE PROPERTY
+===================================================== */
+
+function likeProperty() {
+
+    if (!currentProperty) return;
+
+
+    document.getElementById(
+        "communication"
+    ).style.display =
+        "block";
+
+
+    const chat =
+        document.getElementById(
+            "chat"
+        );
+
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+}
+
+
+/* =====================================================
+   CREATE VIEWING REQUEST
+===================================================== */
+
+function createViewingRequest() {
+
+    if (!currentProperty) return;
+
+
+    const savedTenant =
+        localStorage.getItem(
+            "komoTenant"
+        );
+
+
+    const tenant =
+        savedTenant
+            ? JSON.parse(savedTenant)
+            : demoTenant;
+
+
+    const viewingFee =
+        currentProperty.price * 0.10;
+
+
+    const request = {
+
+        id:
+            "VIEW-" +
+            Date.now(),
+
+        tenant:
+            tenant.name,
+
+        phone:
+            tenant.phone,
+
+        email:
+            tenant.email,
+
+        propertyId:
+            currentProperty.id,
+
+        property:
+            currentProperty.title,
+
+        location:
+            currentProperty.location,
+
+        propertyPrice:
+            currentProperty.price,
+
+        viewingFee:
+            viewingFee,
+
+        feePercentage:
+            10,
+
+        status:
+            "Payment Pending",
+
+        createdAt:
+            new Date().toLocaleString()
+
+    };
+
+
+    /* =========================
+       SAVE REQUEST
+    ========================= */
+
+    const requests =
+        JSON.parse(
+            localStorage.getItem(
+                "komoViewingRequests"
+            ) || "[]"
+        );
+
+
+    requests.push(request);
+
+
+    localStorage.setItem(
+
+        "komoViewingRequests",
+
+        JSON.stringify(
+            requests
+        )
+
+    );
+
+
+    /* =========================
+       SUCCESS MESSAGE
+    ========================= */
+
+    document.getElementById(
+        "requestSuccess"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "requestReference"
+    ).textContent =
+        "Reference: " +
+        request.id;
+
+
+    document.getElementById(
+        "requestSuccess"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    const message =
+        input.value.trim();
+
+
+    if (!message) return;
+
+
+    const chat =
+        document.getElementById(
+            "chat"
+        );
+
+
+    const newMessage =
+        document.createElement(
+            "div"
+        );
+
+
+    newMessage.className =
+        "message tenant-message";
+
+
+    newMessage.innerHTML =
+        `<strong>You</strong><br>${escapeHTML(message)}`;
+
+
+    chat.appendChild(
+        newMessage
+    );
+
+
+    input.value = "";
+
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+
+    /* Demo Como response */
+
+    setTimeout(() => {
+
+        const response =
+            document.createElement(
+                "div"
+            );
+
+
+        response.className =
+            "message komo-message";
+
+
+        response.innerHTML = `
+
+            <strong>
+                Komo
+            </strong>
+
+            <br>
+
+            Thank you for your message.
+            Our team will review your request
+            and communicate with you about the
+            property viewing.
+
+        `;
+
+
+        chat.appendChild(
+            response
+        );
+
+
+        chat.scrollTop =
+            chat.scrollHeight;
+
+    }, 700);
+
+}
+
+
+/* =====================================================
+   FAVORITE
+===================================================== */
+
+function favoriteProperty(id) {
+
+    let favorites =
+        JSON.parse(
+            localStorage.getItem(
+                "komoFavorites"
+            ) || "[]"
+        );
+
+
+    if (!favorites.includes(id)) {
+
+        favorites.push(id);
+
+    }
+
+
+    localStorage.setItem(
+        "komoFavorites",
+        JSON.stringify(
+            favorites
+        )
+    );
+
+
+    alert(
+        "Property added to your favorites."
+    );
+
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+function selectCategory(
+    category,
+    button
+) {
+
+    selectedCategory =
+        category;
+
+
+    document
+        .querySelectorAll(
+            ".category"
+        )
+        .forEach(
+            btn =>
+                btn.classList.remove(
+                    "active"
+                )
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    filterProperties();
+
+}
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function filterProperties() {
+
+    const price =
+        document.getElementById(
+            "priceFilter"
+        ).value;
+
+
+    let filtered =
+        properties.filter(
+            property => {
+
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    property.type === selectedCategory;
+
+
+                const priceMatch =
+                    price === "all" ||
+                    property.price <=
+                    Number(price);
+
+
+                return (
+                    categoryMatch &&
+                    priceMatch
+                );
+
+            }
+        );
+
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        ).value
+        .toLowerCase();
+
+
+    if (search) {
+
+        filtered =
+            filtered.filter(
+                property =>
+                    property.title
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    property.location
+                        .toLowerCase()
+                        .includes(search)
+            );
+
+    }
+
+
+    displayProperties(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchProperties() {
+
+    filterProperties();
+
+}
+
+
+/* =====================================================
+   FORMAT CURRENCY
+===================================================== */
+
+function formatCurrency(
+    amount
+) {
+
+    return "K" +
+        amount.toLocaleString(
+            "en-ZM"
+        );
+
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL WHEN CLICKING OUTSIDE
+===================================================== */
+
+window.onclick =
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "propertyModal"
+            );
+
+
+        if (
+            event.target ===
+            modal
+        ) {
+
+            closeProperty();
+
+        }
+
+    };
+
+
+/* =====================================================
+   START DASHBOARD
+===================================================== */
+
+loadTenant();
+
+displayProperties();
+
+</script>
+
+</body>
+
+</html>

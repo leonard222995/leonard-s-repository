@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Komo</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+            background: #f7f8fc;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            width: 100%;
+
+            height: 75px;
+
+            background: #071b49;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+
+            color: white;
+
+            font-size: 34px;
+
+            font-weight: 900;
+
+            letter-spacing: -2px;
+        }
+
+
+        .logo span {
+            color: #f5b335;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: .3s;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+
+            color: #f5b335;
+        }
+
+
+        .nav-buttons {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .login-btn {
+
+            padding: 10px 18px;
+
+            border: 1px solid rgba(255,255,255,.5);
+
+            background: transparent;
+
+            color: white;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .signup-btn {
+
+            padding: 10px 18px;
+
+            background: #f5b335;
+
+            color: #071b49;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 470px;
+
+            background:
+                linear-gradient(
+                    rgba(7,27,73,.83),
+                    rgba(7,27,73,.83)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+                );
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+            color: white;
+        }
+
+
+        .hero-content {
+
+            max-width: 800px;
+        }
+
+
+        .hero-label {
+
+            color: #f5b335;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 58px;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero p {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            color: #e4e9f3;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        .container {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 0 20px;
+        }
+
+
+        .section {
+
+            padding: 90px 0;
+        }
+
+
+        .section-label {
+
+            color: #f0a900;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            font-size: 13px;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .section-title {
+
+            font-size: 38px;
+
+            color: #071b49;
+
+            margin-bottom: 18px;
+
+            line-height: 1.2;
+        }
+
+
+        .section-text {
+
+            color: #667085;
+
+            font-size: 16px;
+
+            max-width: 700px;
+        }
+
+
+        /* =========================
+           WHO WE ARE
+        ========================= */
+
+        .who-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+
+        .who-image {
+
+            width: 100%;
+
+            height: 420px;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 50px rgba(7,27,73,.15);
+        }
+
+
+        .who-content {
+
+            padding: 10px;
+        }
+
+
+        .who-content p {
+
+            color: #667085;
+
+            margin-bottom: 18px;
+        }
+
+
+        .check-list {
+
+            list-style: none;
+
+            margin-top: 25px;
+        }
+
+
+        .check-list li {
+
+            margin-bottom: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .check {
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: #e4f7ee;
+
+            color: #079455;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 13px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =========================
+           OUR STORY
+        ========================= */
+
+        .story-section {
+
+            background: #071b49;
+
+            color: white;
+        }
+
+
+        .story-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+
+        .story-section .section-title {
+
+            color: white;
+        }
+
+
+        .story-section .section-label {
+
+            color: #f5b335;
+        }
+
+
+        .story-text {
+
+            color: #dce3f1;
+
+            margin-bottom: 20px;
+        }
+
+
+        .story-image {
+
+            width: 100%;
+
+            height: 450px;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+        }
+
+
+        /* =========================
+           STORY TIMELINE
+        ========================= */
+
+        .timeline {
+
+            margin-top: 30px;
+
+            border-left: 2px solid #f5b335;
+
+            padding-left: 25px;
+        }
+
+
+        .timeline-item {
+
+            margin-bottom: 25px;
+
+            position: relative;
+        }
+
+
+        .timeline-item::before {
+
+            content: "";
+
+            width: 12px;
+
+            height: 12px;
+
+            border-radius: 50%;
+
+            background: #f5b335;
+
+            position: absolute;
+
+            left: -32px;
+
+            top: 7px;
+        }
+
+
+        .timeline-item h3 {
+
+            color: white;
+
+            margin-bottom: 5px;
+        }
+
+
+        .timeline-item p {
+
+            color: #b9c4d8;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           OUR HOUSES
+        ========================= */
+
+        .houses-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            margin-bottom: 35px;
+        }
+
+
+        .houses-header p {
+
+            max-width: 600px;
+        }
+
+
+        .houses-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .house-card {
+
+            background: white;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,.06);
+
+            transition: .3s;
+        }
+
+
+        .house-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,.1);
+        }
+
+
+        .house-image {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+        }
+
+
+        .house-content {
+
+            padding: 20px;
+        }
+
+
+        .house-content h3 {
+
+            color: #071b49;
+
+            margin-bottom: 7px;
+        }
+
+
+        .house-location {
+
+            color: #888;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .house-info {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            border-top: 1px solid #eee;
+
+            padding-top: 15px;
+
+            margin-top: 15px;
+        }
+
+
+        .house-price {
+
+            color: #079455;
+
+            font-weight: bold;
+        }
+
+
+        .house-type {
+
+            background: #eef2f8;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           COMMITMENT
+        ========================= */
+
+        .commitment {
+
+            background: #f0f3f8;
+        }
+
+
+        .commitment-header {
+
+            text-align: center;
+
+            max-width: 700px;
+
+            margin: 0 auto 45px;
+        }
+
+
+        .commitment-header .section-text {
+
+            margin: auto;
+        }
+
+
+        .commitment-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .commitment-card {
+
+            background: white;
+
+            padding: 30px 22px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 7px 20px rgba(0,0,0,.05);
+        }
+
+
+        .commitment-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 15px;
+
+            background: #e9eef9;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 25px;
+        }
+
+
+        .commitment-card h3 {
+
+            color: #071b49;
+
+            margin-bottom: 10px;
+        }
+
+
+        .commitment-card p {
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+
+            background: white;
+
+            padding: 55px 0;
+        }
+
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            text-align: center;
+        }
+
+
+        .stat {
+
+            padding: 10px;
+
+            border-right: 1px solid #eee;
+        }
+
+
+        .stat:last-child {
+
+            border-right: none;
+        }
+
+
+        .stat h2 {
+
+            color: #071b49;
+
+            font-size: 36px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .stat p {
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071b49,
+                    #123a7a
+                );
+
+            color: white;
+
+            padding: 80px 20px;
+
+            text-align: center;
+        }
+
+
+        .cta h2 {
+
+            font-size: 40px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .cta p {
+
+            color: #dce3f1;
+
+            max-width: 600px;
+
+            margin: 0 auto 25px;
+        }
+
+
+        .cta-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+        }
+
+
+        .cta-primary {
+
+            background: #f5b335;
+
+            color: #071b49;
+
+            padding: 13px 24px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .cta-secondary {
+
+            border: 1px solid rgba(255,255,255,.5);
+
+            color: white;
+
+            padding: 13px 24px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #04132f;
+
+            color: white;
+
+            padding: 55px 0 25px;
+        }
+
+
+        .footer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr 1fr;
+
+            gap: 40px;
+
+            margin-bottom: 40px;
+        }
+
+
+        .footer-logo {
+
+            font-size: 30px;
+
+            font-weight: 900;
+
+            margin-bottom: 15px;
+        }
+
+
+        .footer-logo span {
+
+            color: #f5b335;
+        }
+
+
+        .footer-description {
+
+            color: #9da9bd;
+
+            max-width: 350px;
+
+            font-size: 14px;
+        }
+
+
+        footer h3 {
+
+            margin-bottom: 15px;
+
+            color: white;
+        }
+
+
+        footer ul {
+
+            list-style: none;
+        }
+
+
+        footer li {
+
+            margin-bottom: 9px;
+        }
+
+
+        footer a {
+
+            color: #9da9bd;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        footer a:hover {
+
+            color: #f5b335;
+        }
+
+
+        .copyright {
+
+            border-top: 1px solid rgba(255,255,255,.1);
+
+            padding-top: 20px;
+
+            text-align: center;
+
+            color: #8290a8;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+
+                display: none;
+            }
+
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+
+            .who-grid,
+            .story-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .houses-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .commitment-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .footer-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .hero {
+
+                min-height: 400px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 36px;
+            }
+
+
+            .section {
+
+                padding: 60px 0;
+            }
+
+
+            .section-title {
+
+                font-size: 30px;
+            }
+
+
+            .houses-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .commitment-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 25px;
+            }
+
+
+            .stat {
+
+                border-right: none;
+            }
+
+
+            .footer-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .cta h2 {
+
+                font-size: 30px;
+            }
+
+
+            .cta-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .nav-buttons {
+
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<nav class="navbar">
+
+
+    <div class="logo">
+
+        Komo<span>●</span>
+
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="homepage.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="homepage.html">
+                Properties
+            </a>
+        </li>
+
+        <li>
+            <a href="about.html"
+               class="active">
+                About Us
+            </a>
+        </li>
+
+        <li>
+            <a href="contact us.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-buttons">
+
+        <a
+            href="komowebsite.html"
+            class="login-btn"
+        >
+            Login
+        </a>
+
+        <a
+            href="sign up page.html"
+            class="signup-btn"
+        >
+            Sign Up
+        </a>
+
+    </div>
+
+
+</nav>
+
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-label">
+            About Komo
+        </div>
+
+
+        <h1>
+            Finding a Place
+            You Can Call Home
+        </h1>
+
+
+        <p>
+
+            Komo connects tenants with
+            houses, apartments and plots
+            while helping landlords showcase
+            their properties to the right people.
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     WHO WE ARE
+================================================== -->
+
+<section class="section">
+
+
+<div class="container">
+
+
+    <div class="who-grid">
+
+
+        <img
+            class="who-image"
+            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85"
+            alt="Como house"
+        >
+
+
+        <div class="who-content">
+
+
+            <div class="section-label">
+                Who We Are
+            </div>
+
+
+            <h2 class="section-title">
+                Making Property Search
+                Easier and More Trusted
+            </h2>
+
+
+            <p>
+
+                Komo is a property platform designed
+                to make it easier for people to find
+                houses for rent, houses for sale and
+                plots.
+
+            </p>
+
+
+            <p>
+
+                We bring tenants, buyers and landlords
+                together through one simple platform.
+                Instead of spending hours searching
+                for properties, users can discover
+                available properties and communicate
+                with Komo about the property they
+                are interested in.
+
+            </p>
+
+
+            <ul class="check-list">
+
+
+                <li>
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    Easy property discovery
+
+                </li>
+
+
+                <li>
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    Verified property information
+
+                </li>
+
+
+                <li>
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    Simple communication
+
+                </li>
+
+
+                <li>
+
+                    <span class="check">
+                        ✓
+                    </span>
+
+                    Tenant and landlord support
+
+                </li>
+
+
+            </ul>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     OUR STORY
+================================================== -->
+
+<section class="section story-section">
+
+
+<div class="container">
+
+
+    <div class="story-grid">
+
+
+        <div>
+
+
+            <div class="section-label">
+                Our Story
+            </div>
+
+
+            <h2 class="section-title">
+                Built to Solve a
+                Real Problem
+            </h2>
+
+
+            <p class="story-text">
+
+                Finding a good house or plot can be
+                difficult. People often depend on
+                word of mouth, social media posts or
+                moving from one location to another
+                looking for available properties.
+
+            </p>
+
+
+            <p class="story-text">
+
+                Komo was created to make that process
+                simpler. Our goal is to create one
+                place where people can discover
+                properties and receive support when
+                they want to view a property.
+
+            </p>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <h3>
+                        The Idea
+                    </h3>
+
+                    <p>
+                        Create a simpler way for people
+                        to discover properties.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <h3>
+                        Connecting People
+                    </h3>
+
+                    <p>
+                        Bring tenants, buyers and
+                        landlords together.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <h3>
+                        Building Trust
+                    </h3>
+
+                    <p>
+                        Make property information and
+                        communication clearer.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <img
+            class="story-image"
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+            alt="Modern house"
+        >
+
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     OUR HOUSES
+================================================== -->
+
+<section class="section">
+
+
+<div class="container">
+
+
+    <div class="houses-header">
+
+
+        <div>
+
+            <div class="section-label">
+                Our Houses
+            </div>
+
+            <h2 class="section-title">
+                Properties for
+                Different Needs
+            </h2>
+
+        </div>
+
+
+        <p class="section-text">
+
+            From affordable homes to modern family
+            houses and plots, Komo aims to provide
+            property options for different needs
+            and budgets.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="houses-grid">
+
+
+        <!-- HOUSE 1 -->
+
+        <div class="house-card">
+
+
+            <img
+                class="house-image"
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85"
+                alt="House"
+            >
+
+
+            <div class="house-content">
+
+
+                <h3>
+                    Modern Family House
+                </h3>
+
+
+                <div class="house-location">
+                    📍 Ibex Hill, Lusaka
+                </div>
+
+
+                <p>
+                    Comfortable family home with
+                    spacious rooms and parking.
+                </p>
+
+
+                <div class="house-info">
+
+                    <span class="house-price">
+                        K15,000/month
+                    </span>
+
+                    <span class="house-type">
+                        FOR RENT
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- HOUSE 2 -->
+
+        <div class="house-card">
+
+
+            <img
+                class="house-image"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"
+                alt="Luxury house"
+            >
+
+
+            <div class="house-content">
+
+
+                <h3>
+                    Luxury Home
+                </h3>
+
+
+                <div class="house-location">
+                    📍 Roma, Lusaka
+                </div>
+
+
+                <p>
+                    Spacious modern property suitable
+                    for a growing family.
+                </p>
+
+
+                <div class="house-info">
+
+                    <span class="house-price">
+                        K2,500,000
+                    </span>
+
+                    <span class="house-type">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- PLOT -->
+
+        <div class="house-card">
+
+
+            <img
+                class="house-image"
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=85"
+                alt="Plot"
+            >
+
+
+            <div class="house-content">
+
+
+                <h3>
+                    Residential Plot
+                </h3>
+
+
+                <div class="house-location">
+                    📍 Lusaka West
+                </div>
+
+
+                <p>
+                    A suitable plot for building
+                    your future home.
+                </p>
+
+
+                <div class="house-info">
+
+                    <span class="house-price">
+                        K350,000
+                    </span>
+
+                    <span class="house-type">
+                        PLOT
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     STATISTICS
+================================================== -->
+
+<section class="stats">
+
+
+<div class="container">
+
+
+    <div class="stats-grid">
+
+
+        <div class="stat">
+
+            <h2>
+                100+
+            </h2>
+
+            <p>
+                Properties Listed
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>
+                50+
+            </h2>
+
+            <p>
+                Landlords
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>
+                200+
+            </h2>
+
+            <p>
+                Property Seekers
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>
+                24/7
+            </h2>
+
+            <p>
+                Platform Access
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     COMMITMENT
+================================================== -->
+
+<section class="section commitment">
+
+
+<div class="container">
+
+
+    <div class="commitment-header">
+
+
+        <div class="section-label">
+            Our Commitment
+        </div>
+
+
+        <h2 class="section-title">
+            Your Search.
+            Our Responsibility.
+        </h2>
+
+
+        <p class="section-text">
+
+            We are committed to making the property
+            search experience simple, transparent
+            and reliable.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="commitment-grid">
+
+
+        <!-- TRUST -->
+
+        <div class="commitment-card">
+
+
+            <div class="commitment-icon">
+                🛡️
+            </div>
+
+
+            <h3>
+                Trust
+            </h3>
+
+
+            <p>
+
+                We aim to provide clear property
+                information and build confidence
+                between property seekers and
+                landlords.
+
+            </p>
+
+
+        </div>
+
+
+        <!-- TRANSPARENCY -->
+
+        <div class="commitment-card">
+
+
+            <div class="commitment-icon">
+                🔎
+            </div>
+
+
+            <h3>
+                Transparency
+            </h3>
+
+
+            <p>
+
+                We believe users should understand
+                property information, viewing
+                processes and applicable fees
+                before making decisions.
+
+            </p>
+
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <div class="commitment-card">
+
+
+            <div class="commitment-icon">
+                🤝
+            </div>
+
+
+            <h3>
+                Support
+            </h3>
+
+
+            <p>
+
+                Komo helps coordinate communication
+                between property seekers and
+                landlords.
+
+            </p>
+
+
+        </div>
+
+
+        <!-- QUALITY -->
+
+        <div class="commitment-card">
+
+
+            <div class="commitment-icon">
+                ⭐
+            </div>
+
+
+            <h3>
+                Quality
+            </h3>
+
+
+            <p>
+
+                We want every property listing to
+                provide useful information that
+                helps users make informed choices.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     CTA
+================================================== -->
+
+<section class="cta">
+
+
+    <h2>
+        Ready to Find Your Next Home?
+    </h2>
+
+
+    <p>
+
+        Explore properties on Komo and find
+        a place that matches your needs.
+
+    </p>
+
+
+    <div class="cta-buttons">
+
+
+        <a
+            href="properties.html"
+            class="cta-primary"
+        >
+            Explore Properties
+        </a>
+
+
+        <a
+            href="komowebsite.html"
+            class="cta-secondary"
+        >
+            Create Account
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer>
+
+
+<div class="container">
+
+
+    <div class="footer-grid">
+
+
+        <div>
+
+            <div class="footer-logo">
+                komo<span>●</span>
+            </div>
+
+
+            <p class="footer-description">
+
+                Komo is a property platform helping
+                people discover houses for rent,
+                houses for sale and plots.
+
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Komo
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="homepage.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="About us.html">
+                        About Us
+                    </a>
+                </li>
+
+                <li>
+                    <a href="properties.html">
+                        Properties
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Account
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="komowebsite.html">
+                        Login
+                    </a>
+                </li>
+
+                <li>
+                    <a href="komowebsite.html">
+                        Sign Up
+                    </a>
+                </li>
+
+                <li>
+                    <a href="tenant-dashboard.html">
+                        Tenant
+                    </a>
+                </li>
+
+                <li>
+                    <a href="landlord-dashboard.html">
+                        Landlord
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Support
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="contact.html">
+                        Contact Us
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Help Center
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Privacy Policy
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Komo. All rights reserved.
+
+    </div>
+
+
+</div>
+
+</footer>
+
+
+</body>
+
+</html>

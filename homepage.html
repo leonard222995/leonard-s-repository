@@ -1,0 +1,1751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Komo | Find Your Perfect Space</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #10182f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            height: 75px;
+            background: #071b49;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        .logo span {
+            color: #f5b335;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #f5b335;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .login-btn,
+        .signup-btn {
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .signup-btn {
+            background: #f5b335;
+            color: #f0f1f4;
+            border: none;
+            text-decoration-color: #f0f1f4;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7,27,73,.98) 0%,
+                    rgba(7,27,73,.90) 40%,
+                    rgba(7,27,73,.30) 75%,
+                    rgba(7,27,73,.15)
+                ),
+                url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 7%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245,179,53,.15);
+            color: #f5b335;
+            border: 1px solid rgba(245,179,53,.5);
+            padding: 8px 15px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f5b335;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #e3e7f1;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-btn {
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .find-btn {
+            background: #f5b335;
+            color: #10182f;
+        }
+
+        .list-btn {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.5);
+            color: white;
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-wrapper {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr auto;
+            gap: 10px;
+        }
+
+        .search-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e3e5eb;
+            border-radius: 10px;
+        }
+
+        .search-field input,
+        .search-field select {
+            border: none;
+            outline: none;
+            width: 100%;
+            background: transparent;
+            color: #555;
+        }
+
+        .search-button {
+            background: #079455;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+        }
+
+        .view-all {
+            color: #4c2a91;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           CATEGORIES
+        ========================= */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category {
+            padding: 30px;
+            border-radius: 20px;
+            min-height: 180px;
+            transition: .25s;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            transform: translateY(-7px);
+        }
+
+        .rent-category {
+            background: #e2f8ee;
+        }
+
+        .sale-category {
+            background: #eee8ff;
+        }
+
+        .plot-category {
+            background: #fff0db;
+        }
+
+        .category-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .rent-category .category-icon {
+            background: #079455;
+            color: white;
+        }
+
+        .sale-category .category-icon {
+            background: #4c2a91;
+            color: white;
+        }
+
+        .plot-category .category-icon {
+            background: #f28c18;
+            color: white;
+        }
+
+        .category h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .category a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .rent-category a {
+            color: #079455;
+        }
+
+        .sale-category a {
+            color: #4c2a91;
+        }
+
+        .plot-category a {
+            color: #f28c18;
+        }
+
+
+        /* =========================
+           PROPERTY CARDS
+        ========================= */
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0,0,0,.08);
+            transition: .25s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+        }
+
+        .property-image {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .property-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 7px 11px;
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .rent-tag {
+            background: #079455;
+        }
+
+        .sale-tag {
+            background: #4c2a91;
+        }
+
+        .plot-tag {
+            background: #f28c18;
+        }
+
+        .favorite {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-location {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .property-info h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .property-price {
+            font-size: 20px;
+            color: #079455;
+            font-weight: bold;
+        }
+
+        .property-price.sale-price {
+            color: #4c2a91;
+        }
+
+        .property-price.plot-price {
+            color: #f28c18;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 15px;
+            color: #777;
+            font-size: 13px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+
+        /* =========================
+           WHY COMO
+        ========================= */
+
+        .why-como {
+            background:
+                linear-gradient(
+                    135deg,
+                    #101d55,
+                    #4c2a91
+                );
+
+            color: white;
+            border-radius: 30px;
+            margin: 40px 7%;
+            padding: 55px 45px;
+        }
+
+        .why-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 40px;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .benefit {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .benefit h3 {
+            margin-bottom: 10px;
+        }
+
+        .benefit p {
+            color: #d7d9e8;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CALL TO ACTION
+        ========================= */
+
+        .cta {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .cta button {
+            background: #079455;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #071b49;
+            color: white;
+            padding: 55px 7% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #bfc7dd;
+            line-height: 1.6;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #bfc7dd;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #f5b335;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 20px;
+            text-align: center;
+            color: #9da6c0;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 850px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .search-button {
+                padding: 15px;
+            }
+
+            .categories,
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media(max-width: 500px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .nav-buttons .login-btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: 580px;
+                padding: 50px 25px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 45px 20px;
+            }
+
+            .why-como {
+                margin: 20px;
+                padding: 40px 20px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        komo<span>●</span>
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="homepage.html">Home</a>
+        </li>
+
+        <li>
+            <a href="#properties">Properties</a>
+        </li>
+
+        <li>
+            <a href="#categories">Categories</a>
+        </li>
+
+        <li>
+            <a href="About us.html">About komo</a>
+        </li>
+
+        <li>
+            <a href="contact us.html">contact us</a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-buttons">
+
+        <button
+            class="login-btn"
+            onclick="goLogin()"
+        >
+        <a href="komowebsite.html">login</a> 
+        </button>
+
+        <button
+            class="signup-btn"
+            onclick="goSignup()"
+        >
+        <a href="sign up page.html">sign up</a>    
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            🏠 Your property marketplace
+        </div>
+
+        <h1>
+            Find a space that
+            <span>feels like home.</span>
+        </h1>
+
+        <p>
+            Discover houses for rent, houses for sale
+            and residential plots in your preferred
+            location — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="hero-btn find-btn"
+                onclick="document.getElementById('properties').scrollIntoView()"
+            >
+                Find a Property →
+            </button>
+
+            <button
+                class="hero-btn list-btn"
+                onclick="goSignup()"
+            >
+                List Your Property
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<div class="search-wrapper">
+
+    <div class="search-box">
+
+        <div class="search-field">
+
+            🔍
+
+            <input
+                type="text"
+                id="locationSearch"
+                placeholder="Search location..."
+            >
+
+        </div>
+
+
+        <div class="search-field">
+
+            🏠
+
+            <select id="propertyType">
+
+                <option value="">
+                    Property type
+                </option>
+
+                <option value="rent">
+                    House for Rent
+                </option>
+
+                <option value="sale">
+                    House for Sale
+                </option>
+
+                <option value="plot">
+                    Plot / Land
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="search-field">
+
+            💰
+
+            <select>
+
+                <option>
+                    Price range
+                </option>
+
+                <option>
+                    Under K500,000
+                </option>
+
+                <option>
+                    K500,000 - K1,000,000
+                </option>
+
+                <option>
+                    K1,000,000+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="search-button"
+            onclick="searchProperties()"
+        >
+            Search
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section id="categories">
+
+    <div class="section-heading">
+
+        <h2>
+            Browse by Category
+        </h2>
+
+        <div class="view-all">
+            View all →
+        </div>
+
+    </div>
+
+
+    <div class="categories">
+
+
+        <div
+            class="category rent-category"
+            onclick="filterProperties('rent')"
+        >
+
+            <div class="category-icon">
+                🏠
+            </div>
+
+            <h3>
+                Houses for Rent
+            </h3>
+
+            <p>
+                Find comfortable homes and apartments
+                for your next stay.
+            </p>
+
+            <a href="#properties">
+                Explore rentals →
+            </a>
+
+        </div>
+
+
+        <div
+            class="category sale-category"
+            onclick="filterProperties('sale')"
+        >
+
+            <div class="category-icon">
+                🏡
+            </div>
+
+            <h3>
+                Houses for Sale
+            </h3>
+
+            <p>
+                Discover your dream home and
+                make it yours.
+            </p>
+
+            <a href="#properties">
+                Explore homes →
+            </a>
+
+        </div>
+
+
+        <div
+            class="category plot-category"
+            onclick="filterProperties('plot')"
+        >
+
+            <div class="category-icon">
+                📍
+            </div>
+
+            <h3>
+                Plots & Land
+            </h3>
+
+            <p>
+                Find residential and investment
+                land in great locations.
+            </p>
+
+            <a href="#properties">
+                Explore plots →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURED PROPERTIES
+========================= -->
+
+<section id="properties">
+
+    <div class="section-heading">
+
+        <h2>
+            Featured Properties
+        </h2>
+
+        <div class="view-all">
+            View all →
+        </div>
+
+    </div>
+
+
+    <div class="property-grid" id="propertyGrid">
+
+
+        <!-- PROPERTY 1 -->
+
+        <div
+            class="property-card"
+            data-type="rent"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=85"
+                    alt="Modern house for rent"
+                >
+
+                <span class="property-tag rent-tag">
+                    FOR RENT
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 Ibex Hill, Lusaka
+                </div>
+
+                <h3>
+                    Modern 3 Bedroom House
+                </h3>
+
+                <div class="property-price">
+                    K15,000 <small>/ month</small>
+                </div>
+
+                <div class="property-details">
+
+                    <span>🛏 3 Beds</span>
+                    <span>🚿 2 Baths</span>
+                    <span>🚗 1 Garage</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY 2 -->
+
+        <div
+            class="property-card"
+            data-type="sale"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+                    alt="House for sale"
+                >
+
+                <span class="property-tag sale-tag">
+                    FOR SALE
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 Roma, Lusaka
+                </div>
+
+                <h3>
+                    Beautiful 4 Bedroom House
+                </h3>
+
+                <div class="property-price sale-price">
+                    K2,500,000
+                </div>
+
+                <div class="property-details">
+
+                    <span>🛏 4 Beds</span>
+                    <span>🚿 3 Baths</span>
+                    <span>🚗 2 Garage</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY 3 -->
+
+        <div
+            class="property-card"
+            data-type="plot"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
+                    alt="Residential plot"
+                >
+
+                <span class="property-tag plot-tag">
+                    PLOT
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 Chalala, Lusaka
+                </div>
+
+                <h3>
+                    50 × 30 Residential Plot
+                </h3>
+
+                <div class="property-price plot-price">
+                    K450,000
+                </div>
+
+                <div class="property-details">
+
+                    <span>📐 50 × 30</span>
+                    <span>📍 Residential</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY 4 -->
+
+        <div
+            class="property-card"
+            data-type="rent"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"
+                    alt="Luxury rental home"
+                >
+
+                <span class="property-tag rent-tag">
+                    FOR RENT
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 Kabulonga, Lusaka
+                </div>
+
+                <h3>
+                    Luxury 4 Bedroom Home
+                </h3>
+
+                <div class="property-price">
+                    K20,000 <small>/ month</small>
+                </div>
+
+                <div class="property-details">
+
+                    <span>🛏 4 Beds</span>
+                    <span>🚿 3 Baths</span>
+                    <span>🏊 Pool</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY 5 -->
+
+        <div
+            class="property-card"
+            data-type="sale"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85"
+                    alt="Family house"
+                >
+
+                <span class="property-tag sale-tag">
+                    FOR SALE
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 New Kasama, Lusaka
+                </div>
+
+                <h3>
+                    Family Home with Garden
+                </h3>
+
+                <div class="property-price sale-price">
+                    K3,200,000
+                </div>
+
+                <div class="property-details">
+
+                    <span>🛏 5 Beds</span>
+                    <span>🚿 4 Baths</span>
+                    <span>🌳 Garden</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROPERTY 6 -->
+
+        <div
+            class="property-card"
+            data-type="plot"
+        >
+
+            <div class="property-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=85"
+                    alt="Land for sale"
+                >
+
+                <span class="property-tag plot-tag">
+                    PLOT
+                </span>
+
+                <button
+                    class="favorite"
+                    onclick="favorite(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+                <div class="property-location">
+                    📍 Chitungwiza Road
+                </div>
+
+                <h3>
+                    Residential Development Plot
+                </h3>
+
+                <div class="property-price plot-price">
+                    K650,000
+                </div>
+
+                <div class="property-details">
+
+                    <span>📐 60 × 40</span>
+                    <span>📍 Residential</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WHY COMO
+========================= -->
+
+<div
+    class="why-como"
+    id="about"
+>
+
+    <h2 class="why-title">
+        Why Choose komo?
+    </h2>
+
+
+    <div class="benefits">
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🛡️
+            </div>
+
+            <h3>
+                Verified Listings
+            </h3>
+
+            <p>
+                Find trusted properties and
+                reduce the risk of fake listings.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🔍
+            </div>
+
+            <h3>
+                Easy Search
+            </h3>
+
+            <p>
+                Quickly find properties based
+                on location, price and type.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                💬
+            </div>
+
+            <h3>
+                Direct Connection
+            </h3>
+
+            <p>
+                Connect directly with landlords
+                and property owners.
+            </p>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                ❤️
+            </div>
+
+            <h3>
+                Save Favorites
+            </h3>
+
+            <p>
+                Save properties you love and
+                return to them anytime.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<div class="cta">
+
+    <h2>
+        Have a property to rent or sell?
+    </h2>
+
+    <p>
+        Join Komo and connect your property
+        with people looking for their next home.
+    </p>
+
+    <button onclick="goSignup()">
+        List Your Property →
+    </button>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+
+        <div>
+
+            <div class="logo">
+                komo<span>●</span>
+            </div>
+
+            <br>
+
+            <p>
+                Komo makes it easier to find houses,
+                apartments and plots while connecting
+                property owners with the right people.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Explore
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="#properties">
+                        Properties
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#categories">
+                        Houses for Rent
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#categories">
+                        Houses for Sale
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#categories">
+                        Plots
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Komo
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="About us.html">
+                        About Us
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact us.html">
+                        Contact
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Help Center
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Privacy
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Account
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="komowebsite.html" onclick="goLogin()">
+                        Login
+                    </a>
+                </li>
+
+                <li>
+                    <a href="komowebsite.html" onclick="goSignup()">
+                        Create Account
+                    </a>
+                </li>
+
+                <li>
+                    <a href="komowebsite.html" onclick="goSignup()">
+                        List Property
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Komo. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+    /* =========================
+       LOGIN / SIGNUP
+    ========================= */
+
+    function goLogin() {
+
+        /*
+        If this homepage is connected
+        to the previous prototype, replace
+        this with:
+
+        showScreen("login");
+
+        For a separate homepage file,
+        it opens login.html.
+        */
+
+        window.location.href = "login.html";
+
+    }
+
+
+    function goSignup() {
+
+        window.location.href = "signup.html";
+
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    function searchProperties() {
+
+        const location =
+            document
+            .getElementById("locationSearch")
+            .value
+            .toLowerCase();
+
+        const type =
+            document
+            .getElementById("propertyType")
+            .value;
+
+
+        const properties =
+            document.querySelectorAll(".property-card");
+
+
+        properties.forEach(property => {
+
+            const propertyType =
+                property.dataset.type;
+
+
+            const text =
+                property.innerText.toLowerCase();
+
+
+            let show = true;
+
+
+            if (type && propertyType !== type) {
+
+                show = false;
+
+            }
+
+
+            if (
+                location &&
+                !text.includes(location)
+            ) {
+
+                show = false;
+
+            }
+
+
+            property.style.display =
+                show ? "block" : "none";
+
+        });
+
+
+        document
+            .getElementById("properties")
+            .scrollIntoView();
+
+    }
+
+
+    /* =========================
+       CATEGORY FILTER
+    ========================= */
+
+    function filterProperties(type) {
+
+        const properties =
+            document.querySelectorAll(".property-card");
+
+
+        properties.forEach(property => {
+
+            if (property.dataset.type === type) {
+
+                property.style.display = "block";
+
+            } else {
+
+                property.style.display = "none";
+
+            }
+
+        });
+
+
+        document
+            .getElementById("properties")
+            .scrollIntoView();
+
+    }
+
+
+    /* =========================
+       FAVORITES
+    ========================= */
+
+    function favorite(button) {
+
+        if (button.innerHTML === "♡") {
+
+            button.innerHTML = "♥";
+            button.style.color = "#ef4444";
+
+        } else {
+
+            button.innerHTML = "♡";
+            button.style.color = "#111";
+
+        }
+
+    }
+
+
+</script>
+
+</body>
+</html>
+```

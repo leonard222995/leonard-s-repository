@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Komo | Landlord Dashboard</title>
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #172033;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 72px;
+    background: #071b49;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+/* K instead of C */
+
+.logo span {
+    color: #f5b335;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #f5b335;
+    color: #071b49;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 245px;
+    background: white;
+
+    border-right: 1px solid #e4e7ed;
+
+    padding: 25px 15px;
+
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    color: #9aa2b1;
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    margin: 20px 15px 8px;
+}
+
+.sidebar a {
+    display: block;
+
+    padding: 13px 15px;
+
+    margin-bottom: 6px;
+
+    border-radius: 9px;
+
+    color: #596276;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #071b49;
+    color: white;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    flex: 1;
+    padding: 35px 4%;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    color: #071b49;
+
+    font-size: 30px;
+
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: #778095;
+
+    font-size: 14px;
+}
+
+.add-button {
+    background: #f5b335;
+
+    color: #071b49;
+
+    border: none;
+
+    padding: 13px 20px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    text-decoration: none;
+}
+
+.add-button:hover {
+    opacity: .9;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 6px 22px rgba(0,0,0,.05);
+}
+
+.stat-card p {
+    color: #7d8697;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    color: #071b49;
+
+    font-size: 27px;
+}
+
+/* =========================
+   PROPERTY HEADER
+========================= */
+
+.properties-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.properties-header h2 {
+    color: #071b49;
+
+    font-size: 21px;
+}
+
+.search {
+    width: 270px;
+
+    padding: 11px 14px;
+
+    border: 1px solid #dce1e9;
+
+    border-radius: 8px;
+
+    outline: none;
+}
+
+/* =========================
+   PROPERTY GRID
+========================= */
+
+.properties {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+/* =========================
+   PROPERTY CARD
+========================= */
+
+.property-card {
+    background: white;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 6px 24px rgba(0,0,0,.06);
+
+    transition: .25s;
+}
+
+.property-card:hover {
+    transform: translateY(-4px);
+}
+
+.image-area {
+    position: relative;
+}
+
+.property-image {
+    width: 100%;
+    height: 200px;
+
+    object-fit: cover;
+}
+
+.status {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    padding: 7px 10px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+.status.pending {
+    background: #fff1c7;
+    color: #8a6200;
+}
+
+.status.approved {
+    background: #dff8e9;
+    color: #087443;
+}
+
+.status.rejected {
+    background: #ffe2e2;
+    color: #a00000;
+}
+
+.property-body {
+    padding: 18px;
+}
+
+.property-body h3 {
+    color: #071b49;
+
+    font-size: 17px;
+
+    margin-bottom: 7px;
+}
+
+.location {
+    color: #80899a;
+
+    font-size: 12px;
+
+    margin-bottom: 13px;
+}
+
+.property-details {
+    display: flex;
+
+    gap: 12px;
+
+    color: #687183;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #079455;
+
+    font-weight: bold;
+
+    font-size: 17px;
+
+    margin-bottom: 15px;
+}
+
+.submitted {
+    color: #9aa1ae;
+
+    font-size: 11px;
+
+    margin-bottom: 14px;
+}
+
+/* =========================
+   CARD BUTTONS
+========================= */
+
+.card-buttons {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 8px;
+}
+
+.card-button {
+    padding: 9px;
+
+    border-radius: 7px;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.view-button {
+    background: #071b49;
+    color: white;
+}
+
+.edit-button {
+    background: #edf1f7;
+    color: #071b49;
+}
+
+.delete-button {
+    grid-column: 1 / -1;
+
+    background: #ffe8e8;
+
+    color: #b00000;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+    background: white;
+
+    border-radius: 14px;
+}
+
+.empty h2 {
+    color: #071b49;
+
+    margin-bottom: 8px;
+}
+
+.empty p {
+    color: #777;
+
+    margin-bottom: 20px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.65);
+
+    z-index: 2000;
+
+    overflow-y: auto;
+
+    padding: 25px;
+}
+
+.modal-box {
+    width: min(1000px, 100%);
+
+    margin: auto;
+
+    background: white;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+}
+
+.modal-header {
+    background: #071b49;
+
+    color: white;
+
+    padding: 20px 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+}
+
+.close {
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #071b49;
+
+    font-size: 21px;
+
+    cursor: pointer;
+}
+
+.modal-content {
+    padding: 25px;
+}
+
+/* =========================
+   DETAIL GALLERY
+========================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 8px;
+
+    height: 430px;
+
+    margin-bottom: 25px;
+}
+
+.gallery-main {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+.gallery-side {
+    display: grid;
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 8px;
+}
+
+.gallery-side img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+}
+
+/* =========================
+   DETAIL INFORMATION
+========================= */
+
+.detail-grid {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 25px;
+}
+
+.detail-grid h2 {
+    color: #071b49;
+
+    margin-bottom: 8px;
+}
+
+.detail-location {
+    color: #777;
+
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #687183;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+.features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.feature {
+    background: #f5f7fb;
+
+    padding: 13px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+/* =========================
+   VIDEO
+========================= */
+
+.video-title {
+    color: #071b49;
+
+    margin: 25px 0 12px;
+}
+
+.property-video {
+    width: 100%;
+
+    height: 300px;
+
+    background: #111;
+
+    border-radius: 10px;
+}
+
+/* =========================
+   STATUS BOX
+========================= */
+
+.status-box {
+    background: #f6f8fb;
+
+    border: 1px solid #e2e6ed;
+
+    border-radius: 12px;
+
+    padding: 20px;
+}
+
+.status-box h3 {
+    color: #071b49;
+
+    margin-bottom: 14px;
+}
+
+.info-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e5e8ed;
+
+    font-size: 13px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.status-large {
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+/* =========================
+   EDIT FORM
+========================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #4f586a;
+
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #dce1e9;
+
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+.save-button {
+    background: #071b49;
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 20px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1050px) {
+
+    .properties {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 25px 15px;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .properties-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+
+        height: auto;
+    }
+
+    .gallery-main {
+        height: 280px;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-rows: 150px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Komo<span>●</span>
+    </div>
+
+    <div class="nav-right">
+
+        <div class="notification">
+            🔔
+        </div>
+
+        <div class="profile">
+
+            <span id="landlordName">
+                Landlord
+            </span>
+
+            <div
+                class="avatar"
+                id="landlordAvatar"
+            >
+                L
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="layout">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <a
+        href="#"
+        class="active"
+    >
+        🏠 Dashboard
+    </a>
+
+    <a href="#">
+        🏘 My Properties
+    </a>
+
+    <a href="landlord dashboard.html">
+        ➕ Submit Property
+    </a>
+
+    <a href="#">
+        💬 Messages
+    </a>
+
+    <a href="#">
+        👥 Interested Tenants
+    </a>
+
+    <a href="#">
+        🔔 Notifications
+    </a>
+
+
+    <div class="sidebar-title">
+        Account
+    </div>
+
+
+    <a href="#">
+        👤 My Profile
+    </a>
+
+    <a href="#">
+        ⚙️ Settings
+    </a>
+
+    <a href="homepage.html">
+        🚪 Logout
+    </a>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Landlord Dashboard
+            </h1>
+
+            <p>
+                Manage the properties you have
+                submitted to Komo.
+            </p>
+
+        </div>
+
+
+        <a
+            href="submit-property.html"
+            class="add-button"
+        >
+            + Submit New Property
+        </a>
+
+    </div>
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================= -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <p>
+                Total Properties
+            </p>
+
+            <h2 id="totalProperties">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>
+                Approved
+            </p>
+
+            <h2 id="approvedProperties">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>
+                Pending Review
+            </p>
+
+            <h2 id="pendingProperties">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>
+                Rejected
+            </p>
+
+            <h2 id="rejectedProperties">
+                0
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PROPERTY SECTION
+    ================================================= -->
+
+    <div class="properties-header">
+
+        <h2>
+            My Submitted Properties
+        </h2>
+
+
+        <input
+            class="search"
+            id="searchInput"
+            placeholder="Search my properties..."
+            onkeyup="searchProperties()"
+        >
+
+    </div>
+
+
+    <div
+        class="properties"
+        id="propertiesContainer"
+    ></div>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     VIEW PROPERTY MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="viewModal"
+>
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+            <h2 id="viewTitle">
+                Property Details
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeModal('viewModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-content">
+
+
+            <!-- GALLERY -->
+
+            <div class="gallery">
+
+                <img
+                    id="viewMainImage"
+                    class="gallery-main"
+                    src=""
+                    alt="Property"
+                >
+
+                <div class="gallery-side">
+
+                    <img
+                        id="viewInterior1"
+                        src=""
+                        alt="Interior"
+                    >
+
+                    <img
+                        id="viewInterior2"
+                        src=""
+                        alt="Interior"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+
+                <div>
+
+                    <h2 id="detailName">
+                    </h2>
+
+                    <div
+                        class="detail-location"
+                        id="detailLocation"
+                    >
+                    </div>
+
+
+                    <p
+                        class="description"
+                        id="detailDescription"
+                    >
+                    </p>
+
+
+                    <div
+                        class="features"
+                        id="detailFeatures"
+                    >
+                    </div>
+
+
+                    <h3 class="video-title">
+                        🎥 Property Video
+                    </h3>
+
+
+                    <video
+                        class="property-video"
+                        id="propertyVideo"
+                        controls
+                    >
+
+                        <source
+                            id="propertyVideoSource"
+                            src=""
+                            type="video/mp4"
+                        >
+
+                        Your browser does not
+                        support video playback.
+
+                    </video>
+
+                </div>
+
+
+                <div>
+
+
+                    <div class="status-box">
+
+                        <h3>
+                            Property Information
+                        </h3>
+
+
+                        <div class="info-row">
+
+                            <span>
+                                Property ID
+                            </span>
+
+                            <strong
+                                id="detailId"
+                            >
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span>
+                                Price
+                            </span>
+
+                            <strong
+                                id="detailPrice"
+                            >
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span>
+                                Type
+                            </span>
+
+                            <strong
+                                id="detailType"
+                            >
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span>
+                                Submitted
+                            </span>
+
+                            <strong
+                                id="detailDate"
+                            >
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span>
+                                Status
+                            </span>
+
+                            <span
+                                id="detailStatus"
+                            >
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="save-button"
+                        style="
+                        width:100%;
+                        margin-top:12px;
+                        "
+                        onclick="openEditFromView()"
+                    >
+                        ✏️ Edit Property
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     EDIT PROPERTY MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="editModal"
+>
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Edit Property
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeModal('editModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-content">
+
+
+            <form
+                id="editForm"
+                onsubmit="saveProperty(event)"
+            >
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Property Name
+                        </label>
+
+                        <input
+                            id="editName"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Property Type
+                        </label>
+
+                        <select id="editType">
+
+                            <option value="rent">
+                                House for Rent
+                            </option>
+
+                            <option value="sale">
+                                House for Sale
+                            </option>
+
+                            <option value="plot">
+                                Plot
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input
+                            id="editLocation"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Price
+                        </label>
+
+                        <input
+                            id="editPrice"
+                            type="number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Bedrooms
+                        </label>
+
+                        <input
+                            id="editBedrooms"
+                            type="number"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Bathrooms
+                        </label>
+
+                        <input
+                            id="editBathrooms"
+                            type="number"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Parking Spaces
+                        </label>
+
+                        <input
+                            id="editParking"
+                            type="number"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Exterior Photo URL
+                        </label>
+
+                        <input
+                            id="editExterior"
+                            type="url"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Interior Photo 1 URL
+                        </label>
+
+                        <input
+                            id="editInterior1"
+                            type="url"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Interior Photo 2 URL
+                        </label>
+
+                        <input
+                            id="editInterior2"
+                            type="url"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Property Video URL
+                        </label>
+
+                        <input
+                            id="editVideo"
+                            type="url"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="editDescription"
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="editId"
+                >
+
+
+                <button
+                    class="save-button"
+                    type="submit"
+                >
+                    Save Changes
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   LANDLORD INFORMATION
+===================================================== */
+
+const defaultLandlord = {
+
+    name: "Mr. James Phiri",
+
+    phone: "0977000000",
+
+    email: "james@example.com",
+
+    accountType: "landlord"
+
+};
+
+
+/* =====================================================
+   SAMPLE SUBMITTED PROPERTIES
+===================================================== */
+
+const sampleProperties = [
+
+    {
+
+        id: "KOMO-L001",
+
+        name:
+            "Modern 4 Bedroom Family House",
+
+        type:
+            "rent",
+
+        location:
+            "Ibex Hill, Lusaka",
+
+        price:
+            18000,
+
+        bedrooms:
+            4,
+
+        bathrooms:
+            3,
+
+        parking:
+            2,
+
+        description:
+            "A spacious modern family house located in a secure residential area. The house has a modern kitchen, spacious bedrooms, a large living room and a secure yard.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+
+        status:
+            "pending",
+
+        submitted:
+            "24 August 2026"
+
+    },
+
+
+    {
+
+        id: "KOMO-L002",
+
+        name:
+            "Executive House",
+
+        type:
+            "sale",
+
+        location:
+            "Roma, Lusaka",
+
+        price:
+            2800000,
+
+        bedrooms:
+            5,
+
+        bathrooms:
+            4,
+
+        parking:
+            3,
+
+        description:
+            "Executive residential property with spacious rooms, modern finishing and a large secure compound.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+
+        status:
+            "approved",
+
+        submitted:
+            "20 August 2026"
+
+    },
+
+
+    {
+
+        id: "KOMO-L003",
+
+        name:
+            "Residential Plot",
+
+        type:
+            "plot",
+
+        location:
+            "Lusaka West",
+
+        price:
+            400000,
+
+        bedrooms:
+            0,
+
+        bathrooms:
+            0,
+
+        parking:
+            0,
+
+        description:
+            "Residential plot suitable for construction of a family home.",
+
+        exterior:
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+
+        interior1:
+            "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
+
+        interior2:
+            "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
+
+        video:
+            src="C:\Users\Amin\Desktop\komo website\vid\istockphoto-1567241819-640_adpp_is.mp4",
+
+        status:
+            "rejected",
+
+        submitted:
+            "18 August 2026"
+
+    }
+
+];
+
+
+/* =====================================================
+   LOAD LANDLORD
+===================================================== */
+
+function loadLandlord() {
+
+    const saved =
+        localStorage.getItem(
+            "komoLandlord"
+        );
+
+
+    const landlord =
+        saved
+            ? JSON.parse(saved)
+            : defaultLandlord;
+
+
+    document.getElementById(
+        "landlordName"
+    ).textContent =
+        landlord.name;
+
+
+    document.getElementById(
+        "landlordAvatar"
+    ).textContent =
+        landlord.name
+            .charAt(0)
+            .toUpperCase();
+
+}
+
+
+/* =====================================================
+   LOAD PROPERTIES
+===================================================== */
+
+function getProperties() {
+
+    const saved =
+        localStorage.getItem(
+            "komoLandlordProperties"
+        );
+
+
+    if (saved) {
+
+        return JSON.parse(saved);
+
+    }
+
+
+    localStorage.setItem(
+
+        "komoLandlordProperties",
+
+        JSON.stringify(
+            sampleProperties
+        )
+
+    );
+
+
+    return sampleProperties;
+
+}
+
+
+/* =====================================================
+   DISPLAY PROPERTIES
+===================================================== */
+
+function displayProperties(
+    properties = getProperties()
+) {
+
+    const container =
+        document.getElementById(
+            "propertiesContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    updateStatistics(
+        properties
+    );
+
+
+    if (
+        properties.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <h2>
+                    No Properties Yet
+                </h2>
+
+                <p>
+                    You have not submitted
+                    any properties to Komo.
+                </p>
+
+                <a
+                    href="submit-property.html"
+                    class="add-button"
+                >
+                    + Submit Property
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    properties.forEach(
+        property => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "property-card";
+
+
+            const type =
+                property.type === "rent"
+                    ? "FOR RENT"
+                    : property.type === "sale"
+                        ? "FOR SALE"
+                        : "PLOT";
+
+
+            card.innerHTML = `
+
+                <div class="image-area">
+
+                    <img
+                        class="property-image"
+                        src="${property.exterior}"
+                        alt="${property.name}"
+                    >
+
+                    <div
+                        class="status ${property.status}"
+                    >
+                        ${property.status}
+                    </div>
+
+                </div>
+
+
+                <div class="property-body">
+
+                    <h3>
+                        ${property.name}
+                    </h3>
+
+                    <div class="location">
+                        📍 ${property.location}
+                    </div>
+
+
+                    <div class="property-details">
+
+                        <span>
+                            ${type}
+                        </span>
+
+                        ${
+                            property.bedrooms
+                            ? `<span>
+                                🛏 ${property.bedrooms}
+                               </span>`
+                            : ""
+                        }
+
+                        ${
+                            property.bathrooms
+                            ? `<span>
+                                🚿 ${property.bathrooms}
+                               </span>`
+                            : ""
+                        }
+
+                    </div>
+
+
+                    <div class="price">
+
+                        K${Number(
+                            property.price
+                        ).toLocaleString()}
+
+                        ${
+                            property.type === "rent"
+                            ? " / month"
+                            : ""
+                        }
+
+                    </div>
+
+
+                    <div class="submitted">
+
+                        Submitted:
+                        ${property.submitted}
+
+                    </div>
+
+
+                    <div class="card-buttons">
+
+                        <button
+                            class="card-button view-button"
+                            onclick="
+                                viewProperty(
+                                    '${property.id}'
+                                )
+                            "
+                        >
+                            👁 View
+                        </button>
+
+
+                        <button
+                            class="card-button edit-button"
+                            onclick="
+                                editProperty(
+                                    '${property.id}'
+                                )
+                            "
+                        >
+                            ✏️ Edit
+                        </button>
+
+
+                        <button
+                            class="card-button delete-button"
+                            onclick="
+                                deleteProperty(
+                                    '${property.id}'
+                                )
+                            "
+                        >
+                            🗑 Delete Property
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+function updateStatistics(
+    properties
+) {
+
+    document.getElementById(
+        "totalProperties"
+    ).textContent =
+        properties.length;
+
+
+    document.getElementById(
+        "approvedProperties"
+    ).textContent =
+        properties.filter(
+            p => p.status === "approved"
+        ).length;
+
+
+    document.getElementById(
+        "pendingProperties"
+    ).textContent =
+        properties.filter(
+            p => p.status === "pending"
+        ).length;
+
+
+    document.getElementById(
+        "rejectedProperties"
+    ).textContent =
+        properties.filter(
+            p => p.status === "rejected"
+        ).length;
+
+}
+
+
+/* =====================================================
+   VIEW PROPERTY
+===================================================== */
+
+function viewProperty(id) {
+
+    const properties =
+        getProperties();
+
+
+    const property =
+        properties.find(
+            p => p.id === id
+        );
+
+
+    if (!property) return;
+
+
+    document.getElementById(
+        "viewTitle"
+    ).textContent =
+        property.name;
+
+
+    document.getElementById(
+        "detailName"
+    ).textContent =
+        property.name;
+
+
+    document.getElementById(
+        "detailLocation"
+    ).textContent =
+        "📍 " + property.location;
+
+
+    document.getElementById(
+        "detailDescription"
+    ).textContent =
+        property.description;
+
+
+    document.getElementById(
+        "viewMainImage"
+    ).src =
+        property.exterior;
+
+
+    document.getElementById(
+        "viewInterior1"
+    ).src =
+        property.interior1;
+
+
+    document.getElementById(
+        "viewInterior2"
+    ).src =
+        property.interior2;
+
+
+    document.getElementById(
+        "detailId"
+    ).textContent =
+        property.id;
+
+
+    document.getElementById(
+        "detailPrice"
+    ).textContent =
+        "K" +
+        Number(
+            property.price
+        ).toLocaleString();
+
+
+    document.getElementById(
+        "detailType"
+    ).textContent =
+        property.type;
+
+
+    document.getElementById(
+        "detailDate"
+    ).textContent =
+        property.submitted;
+
+
+    const status =
+        document.getElementById(
+            "detailStatus"
+        );
+
+
+    status.innerHTML = `
+
+        <span
+            class="status-large
+            ${property.status}"
+        >
+            ${property.status}
+        </span>
+
+    `;
+
+
+    /* FEATURES */
+
+    const features =
+        document.getElementById(
+            "detailFeatures"
+        );
+
+
+    if (
+        property.type === "plot"
+    ) {
+
+        features.innerHTML = `
+
+            <div class="feature">
+                🌳 Plot
+            </div>
+
+            <div class="feature">
+                📍 ${property.location}
+            </div>
+
+            <div class="feature">
+                📋 ${property.status}
+            </div>
+
+        `;
+
+    } else {
+
+        features.innerHTML = `
+
+            <div class="feature">
+                🛏 ${property.bedrooms}
+                Bedrooms
+            </div>
+
+            <div class="feature">
+                🚿 ${property.bathrooms}
+                Bathrooms
+            </div>
+
+            <div class="feature">
+                🚗 ${property.parking}
+                Parking
+            </div>
+
+        `;
+
+    }
+
+
+    /* VIDEO */
+
+    const video =
+        document.getElementById(
+            "propertyVideo"
+        );
+
+
+    const source =
+        document.getElementById(
+            "propertyVideoSource"
+        );
+
+
+    if (
+        property.video
+    ) {
+
+        source.src =
+            property.video;
+
+        video.load();
+
+        video.style.display =
+            "block";
+
+    } else {
+
+        video.style.display =
+            "none";
+
+    }
+
+
+    window.currentProperty =
+        property;
+
+
+    document.getElementById(
+        "viewModal"
+    ).style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   EDIT PROPERTY
+===================================================== */
+
+function editProperty(id) {
+
+    const properties =
+        getProperties();
+
+
+    const property =
+        properties.find(
+            p => p.id === id
+        );
+
+
+    if (!property) return;
+
+
+    document.getElementById(
+        "editId"
+    ).value =
+        property.id;
+
+
+    document.getElementById(
+        "editName"
+    ).value =
+        property.name;
+
+
+    document.getElementById(
+        "editType"
+    ).value =
+        property.type;
+
+
+    document.getElementById(
+        "editLocation"
+    ).value =
+        property.location;
+
+
+    document.getElementById(
+        "editPrice"
+    ).value =
+        property.price;
+
+
+    document.getElementById(
+        "editBedrooms"
+    ).value =
+        property.bedrooms;
+
+
+    document.getElementById(
+        "editBathrooms"
+    ).value =
+        property.bathrooms;
+
+
+    document.getElementById(
+        "editParking"
+    ).value =
+        property.parking;
+
+
+    document.getElementById(
+        "editExterior"
+    ).value =
+        property.exterior;
+
+
+    document.getElementById(
+        "editInterior1"
+    ).value =
+        property.interior1;
+
+
+    document.getElementById(
+        "editInterior2"
+    ).value =
+        property.interior2;
+
+
+    document.getElementById(
+        "editVideo"
+    ).value =
+        property.video;
+
+
+    document.getElementById(
+        "editDescription"
+    ).value =
+        property.description;
+
+
+    closeModal(
+        "viewModal"
+    );
+
+
+    document.getElementById(
+        "editModal"
+    ).style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   OPEN EDIT FROM VIEW
+===================================================== */
+
+function openEditFromView() {
+
+    if (
+        window.currentProperty
+    ) {
+
+        editProperty(
+            window.currentProperty.id
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE EDITED PROPERTY
+===================================================== */
+
+function saveProperty(event) {
+
+    event.preventDefault();
+
+
+    const id =
+        document.getElementById(
+            "editId"
+        ).value;
+
+
+    let properties =
+        getProperties();
+
+
+    const index =
+        properties.findIndex(
+            p => p.id === id
+        );
+
+
+    if (index === -1) return;
+
+
+    properties[index].name =
+        document.getElementById(
+            "editName"
+        ).value;
+
+
+    properties[index].type =
+        document.getElementById(
+            "editType"
+        ).value;
+
+
+    properties[index].location =
+        document.getElementById(
+            "editLocation"
+        ).value;
+
+
+    properties[index].price =
+        Number(
+            document.getElementById(
+                "editPrice"
+            ).value
+        );
+
+
+    properties[index].bedrooms =
+        Number(
+            document.getElementById(
+                "editBedrooms"
+            ).value
+        ) || 0;
+
+
+    properties[index].bathrooms =
+        Number(
+            document.getElementById(
+                "editBathrooms"
+            ).value
+        ) || 0;
+
+
+    properties[index].parking =
+        Number(
+            document.getElementById(
+                "editParking"
+            ).value
+        ) || 0;
+
+
+    properties[index].exterior =
+        document.getElementById(
+            "editExterior"
+        ).value;
+
+
+    properties[index].interior1 =
+        document.getElementById(
+            "editInterior1"
+        ).value;
+
+
+    properties[index].interior2 =
+        document.getElementById(
+            "editInterior2"
+        ).value;
+
+
+    properties[index].video =
+        document.getElementById(
+            "editVideo"
+        ).value;
+
+
+    properties[index].description =
+        document.getElementById(
+            "editDescription"
+        ).value;
+
+
+    /*
+       When a landlord edits a property,
+       it goes back to pending review.
+    */
+
+    properties[index].status =
+        "pending";
+
+
+    localStorage.setItem(
+
+        "komoLandlordProperties",
+
+        JSON.stringify(
+            properties
+        )
+
+    );
+
+
+    closeModal(
+        "editModal"
+    );
+
+
+    displayProperties(
+        properties
+    );
+
+
+    alert(
+        "Property updated successfully. It has been sent back to Komo for review."
+    );
+
+}
+
+
+/* =====================================================
+   DELETE PROPERTY
+===================================================== */
+
+function deleteProperty(id) {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete this property?"
+        );
+
+
+    if (!confirmed) return;
+
+
+    let properties =
+        getProperties();
+
+
+    properties =
+        properties.filter(
+            p => p.id !== id
+        );
+
+
+    localStorage.setItem(
+
+        "komoLandlordProperties",
+
+        JSON.stringify(
+            properties
+        )
+
+    );
+
+
+    displayProperties(
+        properties
+    );
+
+
+    alert(
+        "Property deleted successfully."
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchProperties() {
+
+    const search =
+        document.getElementById(
+            "searchInput"
+        ).value
+        .toLowerCase();
+
+
+    const properties =
+        getProperties();
+
+
+    const filtered =
+        properties.filter(
+            property =>
+
+                property.name
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                property.location
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                property.id
+                    .toLowerCase()
+                    .includes(search)
+        );
+
+
+    displayProperties(
+        filtered
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL
+===================================================== */
+
+function closeModal(id) {
+
+    document.getElementById(
+        id
+    ).style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   CLOSE WHEN CLICKING OUTSIDE
+===================================================== */
+
+window.onclick =
+function(event) {
+
+    const viewModal =
+        document.getElementById(
+            "viewModal"
+        );
+
+    const editModal =
+        document.getElementById(
+            "editModal"
+        );
+
+
+    if (
+        event.target ===
+        viewModal
+    ) {
+
+        closeModal(
+            "viewModal"
+        );
+
+    }
+
+
+    if (
+        event.target ===
+        editModal
+    ) {
+
+        closeModal(
+            "editModal"
+        );
+
+    }
+
+};
+
+
+/* =====================================================
+   START DASHBOARD
+===================================================== */
+
+loadLandlord();
+
+displayProperties();
+
+</script>
+
+</body>
+</html>
